@@ -42,7 +42,7 @@
 
 ## 已登记发布
 
-2026-11-09查询完整Releases API：第1页37条，第2页为空，全部draft=false、prerelease=true。最新0.2.2-rc.1，新增alpha.3与rc.1；旧35条ID、updated_at、正文SHA-256及peeled commit均无漂移。时间线见[EVOLUTION](EVOLUTION.md)，不把本列表称作稳定版列表。
+2026-11-16查询完整Releases API：第1页39条，第2页为空，全部draft=false、prerelease=true。最新0.2.2-rc.3，新增rc.2与rc.3；旧37条ID、updated_at、原始正文SHA-256及peeled commit均无漂移。时间线见[EVOLUTION](EVOLUTION.md)，不把本列表称作稳定版列表。
 
 | 独立分析 | 选择原因与比较范围 |
 |---|---|
@@ -53,13 +53,15 @@
 | [v0.2.1-alpha.1](releases/v0.2.1-alpha.1.md) | alpha.2的直接前身、插件与诊断重组；对比 v0.2.0-rc.2 |
 | [v0.2.1-alpha.2](releases/v0.2.1-alpha.2.md) | 历史增量；对比 alpha.1 |
 
+2026-11-16新增[本期相邻版本报告](releases/v0.2.2-rc.3.md)，区分rc.2配置与接口迁移、rc.3历史导入增量。
+
 2026-11-09新增[alpha.3／rc.1报告](releases/v0.2.2-rc.1.md)，区分alpha.2延续、alpha.3实际增量和rc.1发行manifest变化。
 
 2026-10-19新增 [v0.2.1-rc.2 合并报告](releases/v0.2.1-rc.2.md)，逐项区分 alpha.3、alpha.4、alpha.5、rc.1、rc.2 的相邻增量。
 
 其余发布已读取 release 并解析 tag。对格式、模型协议、沙箱修复和默认配置等关键转折补充定向源码核查，但不声称每个版本都做了完整全景评估。各专题正文绑定当时 commit；比较基准与补充范围明确区分。
 
-正文指纹算法：API 返回的 `body` 字符串保持原始 CR/LF，UTF-8 编码后计算 SHA-256；不要先做 Markdown 格式化。以下登记全部37条以支持未来发现旧正文修改，公开 release ID 只是上游条目标识。
+正文指纹算法：API 返回的 `body` 字符串保持原始 CR/LF，UTF-8 编码后计算 SHA-256；不要先做 Markdown 格式化。以下登记全部39条以支持未来发现旧正文修改，公开 release ID 只是上游条目标识。
 
 ### 全部发布的固定 commit、release ID、更新时间与正文指纹
 
@@ -102,6 +104,8 @@
 | dsh-v0.2.1-rc.5 | `b830ec950faba0a46dda564be3e2d854afed94f1` | 428584211 | 2026-10-30T02:12:26Z | `15c559979a442117ad0896b5fe7b939efb2b564a81f63792f37967956f5d70bb` |
 | dsh-v0.2.2-alpha.3 | `05b1cae8db6e674c5685101494d4eec24652424a` | 432408236 | 2026-11-03T08:27:26Z | `aaf94215cb70714dc49278dcb164c905c71fc64166cd2ce7dc6effe1d642783d` |
 | dsh-v0.2.2-rc.1 | `66491b05e3f05ad35bcdd4f6cd7ed26041d9e3db` | 433935433 | 2026-11-04T13:07:14Z | `71662c56501342eae14a2dfb9879423cefce9339b41833b21ef2999272e6a3eb` |
+| dsh-v0.2.2-rc.2 | `ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c` | 441607356 | 2026-11-11T11:33:06Z | `971fe8bcf89e74209469d07d7ddb723241f1200a97b285df8172705a8749e3a1` |
+| dsh-v0.2.2-rc.3 | `38a6a5c965aa99ab525161efb7cc5cf1fe62fced` | 443956880 | 2026-11-13T08:04:46Z | `b275c20ff45243ce3886d97b05d98421155cdd1682a870889279289980b518d3` |
 
 tag 核验应解析到 commit（例如 `tag^{commit}`），不能把 annotated tag 对象的 SHA 当作源码 commit。2026-11-02的alpha.2 peeled commit为 `f3803c96974ad4a94195fb97e5c637e9c2a3afe3`，RC支线rc.5为 `b830ec950faba0a46dda564be3e2d854afed94f1`；对象种类不同本身不是 tag 漂移证据。
 
@@ -123,21 +127,20 @@ CAPABILITY-MAP 使用固定结构：评测维度总览 → 00–13逐维分析 �
 
 ## 最近检查
 
-- 日期：**2026-11-09 UTC**；有实质变化，已维护七份主文档及一份合并报告。
-- Releases：37条、第2页为空，全部预发布；新增alpha.3、rc.1，assets为空；旧35条ID、updated_at、原始body SHA-256与peeled commit均无漂移。全部tag逐条解析到commit，没有将tag对象误作源码提交。
-- 比较：alpha.2→alpha.3为462提交；发布时间相邻rc.5→alpha.3为ahead／2619、behind=0。alpha.3→rc.1为4提交；compare文件列表截断至300，另以固定源码归档逐文件比对，实际387个差异均为package.json。见[报告](releases/v0.2.2-rc.1.md)。
-- 默认与接口：核查base、Web各preset、sdk／sdk-minimal、观察策略、apply_patch、SDK命令和审批、Host schedule、Auto退出／路由、官方目录、索引、Loader及投影。Node≥24.9、权限保存修复、执行器和索引迁移已在alpha.2，不按rc.1累计说明重复计新。
-- 冲突：applyPatch迁移指南仍写true，schema／组合／归档为false；Ralph与会话搜索的实验分类仍与release冲突。保留证据，不推断运行效果。
-- 发行物：本次官方registry可读，alpha.3／rc.1各15包，30个SHA-512均匹配dist.integrity；48份YAML字节一致（18份配置与30份i18n）。精确tarball与SHA-256集中[PLUGINS](PLUGINS.md#发行包核验与版本纪律)。未覆盖完整依赖闭包、Desktop、Python wheel或构建可复现性；没有绕过来源拒绝。
-- 安全：[公告页](https://github.com/deepseek-ai/deepseek-harness/security/advisories)未列已发布公告；alpha.2／alpha.3／rc.1中英文SAFETY字节一致，仍未审计。无公告不证明无风险。
-- 结构与范围：保留00–13、36项CAP-ID与唯一主归属，无数字总分／折叠；MOVO与历史报告不改写。仅公开静态研究，未安装运行dsh、调用模型、执行上游测试、写软件补丁或联系上游。
-- 后续：补任务级权限、自动化重复投递、SDK回调取消、文件部分提交对账及完整发行证据。运行验证仍需另行授权。本次未新建或修改自动化。
+- 日期：**2026-11-16 UTC**；有实质变化，维护七份主文档及一份合并报告。
+- Releases：39条、第2页为空，全部预发布且非草稿；新增rc.2／rc.3。旧37条ID、updated_at、原始body SHA-256与peeled commit均无漂移，全部tag逐条核到源码commit。
+- 比较：rc.1→rc.2为ahead 1568；rc.2→rc.3为ahead 6。两段compare文件列表均截断至300，固定源码归档逐路径比较分别为4768／515项变化，非重命名归并。详见[本期相邻版本报告](releases/v0.2.2-rc.3.md)。
+- 默认与接口：核查搜索／抓取及凭据选择、Team／子代理、终端接管、Office、工作树归档、MCP、Session.append、PTC及历史导入。文件观察防护与apply_patch仍默认关闭；旧版证据保留原条件。
+- 发行物：rc.2十四包、rc.3五包，19个SHA-512均匹配dist.integrity，manifest版本与38份YAML字节匹配固定源码。精确归档和SHA-256集中[PLUGINS](PLUGINS.md#发行包核验与版本纪律)。REST assets为空，网页生成的源码下载及attestation不等于桌面二进制。
+- 安全：[公告页](https://github.com/deepseek-ai/deepseek-harness/security/advisories)未列公开公告；rc.1／rc.2／rc.3中英文SAFETY字节一致，仍未经审计。没有进行漏洞扫描、签名信任链或安全运行验证。
+- 结构与范围：保留00–13、36项CAP-ID与唯一主归属，无数字总分／折叠；保留远端用户新增的Superagent入口及全部非白名单文件，历史报告不改写。仅公开静态研究，未安装运行dsh、调用模型、执行上游测试、写软件补丁或联系上游。
+- 缺口：完整发行闭包、Desktop／Python发行物、资源压力、出站实测、协作恢复、部分导入核对与成果保留仍待验证。本期没有创建或修改自动化。
 
 ## 每周机制
 
 目标时间为**每周一北京时间上午 9 点附近（Asia/Shanghai，UTC 01:00）**。由平台 automations 调度，不通过 GitHub Actions；本仓库的 `on: release` 只能响应本仓事件，不能作为监听上游发布的实现。
 
-**状态：每周跟踪已创建并启用。** 采用灵活时间窗口，目标为每周一北京时间上午 9 点附近；首个计划日为 **2026-10-19**。本次2026-11-09研究与发行覆盖边界已在上方登记；本轮没有创建或修改定时任务，也未重新查询调度状态。
+**状态：每周跟踪已创建并启用。** 采用灵活时间窗口，目标为每周一北京时间上午 9 点附近；首个计划日为 **2026-10-19**。本次2026-11-16研究与发行覆盖边界已在上方登记；本轮没有创建或修改定时任务，也未重新查询调度状态。
 
 每次执行：
 
@@ -152,6 +155,6 @@ CAPABILITY-MAP 使用固定结构：评测维度总览 → 00–13逐维分析 �
 
 ## 下一步
 
-1. 2026-11-09静态研究及30个发行样本已登记，完整发行证据仍待补；下一轮继续包含预发布、正文漂移与插件配置，无实质变化只登记状态并保持通知静默。
+1. 2026-11-16静态研究及19个发行样本已登记，完整发行证据仍待补；下一轮继续包含预发布、正文漂移与插件配置，无实质变化只登记状态并保持通知静默。
 2. 下一批优先补插件发行一致性、文件交付分层、任务恢复／完成及入口权限差异；具体问题按 CAPABILITY-MAP 的 ID 跟踪，并关联 F-01～F-06。当前仅进行公开资料与源码研究。
 3. 如另行开展运行验证，在隔离环境使用非敏感样本，单独记录平台、精确版本、配置、输入和失败证据；不把源码测试的存在写成本项目测试通过。

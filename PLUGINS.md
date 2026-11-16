@@ -2,7 +2,7 @@
 
 **先确定工作缺少什么，再选择扩展。** 常用 Web 工作台本身已有文件与终端工具、计划、长目标、压缩、子代理、文件卡片和提醒；不需要把可选插件全部开启才形成可用的任务流程。可选能力更适合按需补齐：找回旧工作、保持终端任务、组织多个助手，或改善输入与阅读体验。[默认会话配置][standard]
 
-下文说明用户能增加什么能力，以及开启后需要接受的条件。插件在[14维评测框架](CAPABILITY-MAP.md)中作为能力实现依据；逐项支持状态与待验证问题只在[文末能力证据索引](CAPABILITY-MAP.md#evidence-index)维护。默认配置、版本比较和发行包证据仍由本页承载，避免重复登记。本轮核查 **0.2.2-alpha.3／rc.1**，日期 **2026-11-09**；固定提交分别为 `05b1cae8db6e674c5685101494d4eec24652424a`／`66491b05e3f05ad35bcdd4f6cd7ed26041d9e3db`。既有能力与历史抽样仍保留 alpha.2 固定链接；各发布线的默认值、版本与条件以相应日期补充为准，不互相套用；仅静态阅读，未启用插件、安装运行环境或调用模型。
+下文说明用户能增加什么能力，以及开启后需要接受的条件。插件在[14维评测框架](CAPABILITY-MAP.md)中作为能力实现依据；逐项支持状态与待验证问题只在[文末能力证据索引](CAPABILITY-MAP.md#evidence-index)维护。默认配置、版本比较和发行包证据仍由本页承载，避免重复登记。本轮核查 **2026-11-16**，覆盖 **0.2.2-rc.2／rc.3**，固定提交分别为 `ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c`／`38a6a5c965aa99ab525161efb7cc5cf1fe62fced`。旧记录保留原版本与日期，本期按rc.1→rc.2、rc.2→rc.3分别比较。19个精确npm样本静态校验通过，完整发行闭包与运行表现未验证。支持、证据与成熟度分开，未知保持待评。[本期相邻版本报告](releases/v0.2.2-rc.3.md)。既有能力与历史抽样仍保留 alpha.2 固定链接；各发布线的默认值、版本与条件以相应日期补充为准，不互相套用；仅静态阅读，未启用插件、安装运行环境或调用模型。
 
 ## 想让助手找回之前做过的工作
 
@@ -87,6 +87,23 @@ release称Ralph／search不再列为实验，但固定EXPERIMENTAL_BUNDLES仍有
 
 **版本冲突和迁移：**迁移指南仍写applyPatch:true，而源码及两个版本npm配置为false；Ralph／search从实验列表移除的发行说明也与固定EXPERIMENTAL_BUNDLES相冲突。保持逐版本条件，不把标签变化视作成熟度验证。Loader的EntryTree.commit／Include journal、投影changes数组是alpha.3新增迁移；Node≥24.9、工具resolve/executable及执行器拆分已在alpha.2。完整证据只在[本周报告](releases/v0.2.2-rc.1.md)展开。插件未取得独立发布证据时，按本tag／commit和manifest记录，不虚构独立版本。
 
+## 2026-11-16 · 默认装配与可选能力的条件
+
+| 能力层次 | rc.2／rc.3状态 | 用户与集成影响 |
+|---|---|---|
+| 核心／基础组合 | rc.2搜索默认DeepSeek Search API；HTTP抓取仍原提供者 | 凭据路径、原问题附带与网络范围分别确认 |
+| 随包、默认加载 | Team组件进base，Web含UI；MCP管理器进Web | 新会话Team模式仍默认关闭；管理器不提供OAuth组织治理 |
+| 随包、按入口／预设加载 | Office kit／skill在Web和普通SDK，工具在standard／PTC等相应配置 | 自定义预设需迁移；解析使用宿主权限，sdk-minimal不类推 |
+| 官方可选、默认关闭 | terminal-panel、LiveShare、CUA等；rc.3另增历史导入 | 开启终端后readUserTerminals默认true；LiveShare还需外部服务；导入owner-only |
+| 官方按需 | rc.2／rc.3均2项 | 外部CLI桥接仍需各自运行时与凭据，未验证外部平台 |
+| 第三方／外部平台 | 不计入官方默认能力 | 索引来源不等于官方背书，生命周期与服务可用性独立核验 |
+
+rc.2随包可选15项、按需2项，CUA回归随包、旧实验Team组合退役；rc.3可选16项、按需仍2项。名称、目录分类、加载和实际工具权限分开判断，无独立发布证据的插件沿用主tag／commit及manifest版本。[rc.2供给目录](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/util/official-bundles/src/bundles.ts)、[rc.3供给目录](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/util/official-bundles/src/bundles.ts)、[基础配置](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/bundle/base/cordis.patch.yml)、[Web配置](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/bundle/web-app/cordis.patch.yml)。
+
+终端接管后Agent只读，工具关闭记录不结束人类已接管shell。归档会话可删除满足条件的创建工作树，默认不保留；Office不在Shell／PTC沙箱中解析。历史导入是冷写会话，继续会话时才正常调用配置模型；缺失附件、重复与部分写入需要用户核对。[终端契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/terminal-panel/README.zh.md)、[归档工作树迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-rc.1/archive-worktrees/guide.zh.md)、[Office工具迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-alpha.3/office-operation-tools/guide.zh.md)、[历史导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/experimental/deepseek-chat-import/README.zh.md)。
+
+接口迁移包括子代理名称／catalog格式、Team owner字段、Session.append批量重载、MCP动态注册撤回与PTC按超时计算的总调用额度。LiveShare为受信共享而非租户隔离。完整适用条件与场景判断只在[本期相邻版本报告](releases/v0.2.2-rc.3.md)展开；新插件名称不作为成熟度证据。
+
 ## 决定开启之前，先看影响范围
 
 插件可以由设置中的插件管理器选择，但供给方式不同：有些随安装提供而默认关闭，有些需另行安装，有些还需外部服务和认证。一次配置变化也可能影响多个会话，而不只改变当前对话。具体开关、安装步骤和可用工具应以实际版本为准；本项目只核对了配置与发行内容。
@@ -137,6 +154,32 @@ release称Ralph／search不再列为实验，但固定EXPERIMENTAL_BUNDLES仍有
 ## 发行包核验与版本纪律
 
 历史有两处证据限制仍影响版本追溯：alpha.2 的源码与 npm 发行包存在计划提示词文字差异；v0.1.3-alpha.1 的四个精确包样本不可取得。它们要求我们注明依据来自哪里，尚不能据此认定权限漏洞或撤包原因。
+
+### 2026-11-16 · rc.2／rc.3静态发行样本
+
+共19个精确npm归档（rc.2十四、rc.3五），均只下载、核hash和读取；SHA-512与registry的dist.integrity相符，包内manifest版本匹配。38份YAML与对应固定源码字节一致，其中18份.yml配置和20份.yaml文件。下表SHA-256用于未来复核实际归档；不代表依赖闭包、构建可复现性、桌面或Python发行物已验证。
+
+| 包（统一@deepseek-ai/前缀） | 版本 | 精确归档 | SHA-256 |
+|---|---|---|---|
+| `dsh` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.2.tgz) | `ce895e273bd76b63ce7285fcb018ce44000d3304d251ec3dfa83ee473a8f24ea` |
+| `dsh-base` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-base/-/dsh-base-0.2.2-rc.2.tgz) | `c30018974e505575995f797e7ffc8dedbb03a5de5ad144b717eb2351fb50a4a3` |
+| `dsh-web-app` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-web-app/-/dsh-web-app-0.2.2-rc.2.tgz) | `88d5704d0cb9789aa9efa941b1d18e607bd71a714587364d47f49899ea916656` |
+| `dsh-sdk-app` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-sdk-app/-/dsh-sdk-app-0.2.2-rc.2.tgz) | `236b629431a6f3693825d4ab2ccb4094ad42cf5de1348bf47a649a0a4a4840d5` |
+| `dsh-web-deepseek-api` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-web-deepseek-api/-/dsh-web-deepseek-api-0.2.2-rc.2.tgz) | `22960ff137b5b119c36b83f509ac1ec04e34fb2b061fd8249589e05fb7935a92` |
+| `dsh-subagent` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-subagent/-/dsh-subagent-0.2.2-rc.2.tgz) | `456eb965bc9a17a5779ef6a6b71d1cccd042b1250f8d12d22f66a3bd8f36aaae` |
+| `dsh-agent-team` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-agent-team/-/dsh-agent-team-0.2.2-rc.2.tgz) | `4c22b97ab07863d14f7c067ba64f4a8180b309d65fb474ed33451f8d31177904` |
+| `dsh-terminal-panel` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-terminal-panel/-/dsh-terminal-panel-0.2.2-rc.2.tgz) | `6ec2180cccfff70c4485fde76821c6ceb185d6c9a4fc100451783a0b850cd3ad` |
+| `dsh-experimental-terminal-bundle` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-experimental-terminal-bundle/-/dsh-experimental-terminal-bundle-0.2.2-rc.2.tgz) | `14eff8387057f39c30c8fae6848ac24d8e74b3e99283baefa6a4b71ab25edfdf` |
+| `dsh-tool-office` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-tool-office/-/dsh-tool-office-0.2.2-rc.2.tgz) | `23bbe81579922543347c635ba04bd7bb006f98636260ee9c90c5b0bf3373adbd` |
+| `dsh-office-kit` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-office-kit/-/dsh-office-kit-0.2.2-rc.2.tgz) | `507a1e958be9daee59c4a9a6d9d452769c3295876891c72031c61b26b58121b1` |
+| `dsh-official-bundles` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-official-bundles/-/dsh-official-bundles-0.2.2-rc.2.tgz) | `c2d346cf06efa8f50bb8990f993c8052cf4e4cd61fed7e242050e58f78cc5ad4` |
+| `dsh-experimental-worktree` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-experimental-worktree/-/dsh-experimental-worktree-0.2.2-rc.2.tgz) | `e7ca040d94d973ee20cc0d43a011ee3c399b05be6f4ddf401a2594ef13e820a0` |
+| `dsh-experimental-liveshare` | 0.2.2-rc.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-experimental-liveshare/-/dsh-experimental-liveshare-0.2.2-rc.2.tgz) | `793ee9c4274fee51f3964bdec8f8c03878e095b600b691c017b9f8f6d4a87cc9` |
+| `dsh` | 0.2.2-rc.3 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.3.tgz) | `b8f5a72660270cdded0f4c4fa0cfdc0cf851c261f09bbcf5e2bb56019bab0873` |
+| `dsh-base` | 0.2.2-rc.3 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-base/-/dsh-base-0.2.2-rc.3.tgz) | `45598ae3f9901a2f171ddc249c444c2891c7a15c19b6780266eeeb1b2944fc66` |
+| `dsh-web-app` | 0.2.2-rc.3 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-web-app/-/dsh-web-app-0.2.2-rc.3.tgz) | `55a9198b916da182aa4ba833e19c0195f64077a382a3de6366a1c980389d5d45` |
+| `dsh-official-bundles` | 0.2.2-rc.3 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-official-bundles/-/dsh-official-bundles-0.2.2-rc.3.tgz) | `c0700d4bb066c430e40ac8b0b136532dec280c9adcb5fe6ce339b6b44b8e0900` |
+| `dsh-deepseek-chat-import` | 0.2.2-rc.3 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-deepseek-chat-import/-/dsh-deepseek-chat-import-0.2.2-rc.3.tgz) | `becf3ea2d2c5d95fbf48a16e00a9ef650970d595aef0fd865f564cc12e68499f` |
 
 ### 2026-11-09 · alpha.3／rc.1静态发行样本
 

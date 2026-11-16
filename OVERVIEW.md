@@ -6,7 +6,7 @@
 
 本页保留产品定位与选型概览。系统评测从[14维总览](CAPABILITY-MAP.md#评测维度总览)开始，按00–13逐维阅读定义、判断依据、当前表现和待验证事项，再到[36项能力证据索引](CAPABILITY-MAP.md#evidence-index)核对支持状态；扩展条件与演进仍在[插件指南](PLUGINS.md)。框架要求、已有能力和运行成熟度分别判断，未查明处保持待评。
 
-本轮核查 **2026-11-09**，覆盖0.2.2-alpha.3与rc.1；固定提交及相邻关系见[本周报告](releases/v0.2.2-rc.1.md)。以下旧分析保留原版本证据，新条件仅适用于标注版本。30个精确npm样本校验通过；完整发行闭包仍未验证。全部为静态研究，没有安装运行或模型调用。
+本轮核查 **2026-11-16**，覆盖 **0.2.2-rc.2／rc.3**，固定提交分别为 `ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c`／`38a6a5c965aa99ab525161efb7cc5cf1fe62fced`。旧记录保留原版本与日期，本期按rc.1→rc.2、rc.2→rc.3分别比较。19个精确npm样本静态校验通过，完整发行闭包与运行表现未验证。支持、证据与成熟度分开，未知保持待评。[本期相邻版本报告](releases/v0.2.2-rc.3.md)。
 
 2026-10-19的采用前检查新增三项：Web／Desktop 的已保存凭据优先，Headless 默认仅走环境／`.env`；第三方插件优先按 `engines.dsh` 判断兼容，自定义市场需启用并添加索引；新版 Search／Fetch 需主动选择，启用后搜索默认可附带截断的用户问题，抓取交由远端。SDK resume 和 Minimal 图片／压缩增加接入选择，但不证明外部进程恢复、可靠完成或生产安全。详见[本周相邻版本分析](releases/v0.2.1-rc.2.md)、[凭据优先级](https://github.com/deepseek-ai/deepseek-harness/blob/687f282e8625c6b8d11ff58211a90524be2e4317/packages/credentials/credentials-local/README.zh.md)、[自定义市场](https://github.com/deepseek-ai/deepseek-harness/blob/687f282e8625c6b8d11ff58211a90524be2e4317/packages/boot/plugin-market/README.zh.md)、[Search／Fetch 固定说明](https://github.com/deepseek-ai/deepseek-harness/blob/687f282e8625c6b8d11ff58211a90524be2e4317/packages/web/web-deepseek-api/README.zh.md)。
 
@@ -23,6 +23,8 @@
 **需要边做边讨论的多步骤任务。** 用户可以先讨论计划，执行中补充约束，必要时取消，并在之后回到会话。长期目标能继续推进，压缩能帮助对话延长，但摘要不保证无损，恢复也不会自动重新授权持续推进。适合研究人如何保持控制；还不能据此承诺无人值守长期工作的成功率。[进度与控制](CAPABILITY-MAP.md#dimension-02)、[工作续接](CAPABILITY-MAP.md#dimension-06)
 
 **为已有产品增加局部执行能力。** 程序接口可以发起任务、订阅事件并等待受管理子任务。接入方仍需要提供业务入口、用户身份、结果验收和异常处理。当前未确认官方聊天软件收件入口，也不能把程序返回值直接展示为“业务已完成”。[任务入口](CAPABILITY-MAP.md#dimension-01)、[完成判断](CAPABILITY-MAP.md#dimension-06)
+
+**本期采用判断：**rc.2让搜索、Office与协作更容易接入，也增加了需要明确告知的边界：搜索默认服务改变，可选终端开启后能读取用户终端，Office解析在宿主权限下进行，归档可能清理符合条件的工作树。Team新会话默认关闭，多层子代理默认深度仍为1、容量8且满额拒绝。rc.3历史导入适合迁移材料，但缺失附件、重复导入和部分写入需要人工核对；它不补齐持续Router、组织治理或业务验收。[网页API契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/web/web-deepseek-api/README.zh.md)、[终端契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/terminal-panel/README.zh.md)、[Office工具迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-alpha.3/office-operation-tools/guide.zh.md)、[归档工作树迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-rc.1/archive-worktrees/guide.zh.md)、[Team契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/team/agent-team/README.zh.md)、[子代理契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/subagent/subagent/README.zh.md)、[历史导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/experimental/deepseek-chat-import/README.zh.md)。
 
 ## 一项工作在这里怎样展开
 

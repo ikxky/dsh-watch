@@ -1,6 +1,18 @@
 # 关键发现与机会
 
-当前覆盖0.2.2-alpha.3与rc.1（2026-11-09）；历史F-01～F-06和逐周证据保留原归属，新条件只适用于标注版本。以下是公开资料与静态源码分析，不是已复现漏洞清单。没有本项目运行测试。背景能力见 [OVERVIEW](OVERVIEW.md)，版本变化见 [本轮分析](releases/v0.2.2-rc.1.md)，纵向证据见 [EVOLUTION](EVOLUTION.md)。历史已修复事项不作为当前缺陷登记。
+当前覆盖0.2.2-rc.2与rc.3（2026-11-16）；历史F-01～F-06和逐周证据保留原归属，新条件只适用于标注版本。以下是公开资料与静态源码分析，不是已复现漏洞清单。没有本项目运行测试。背景能力见 [OVERVIEW](OVERVIEW.md)，版本变化见 [本轮分析](releases/v0.2.2-rc.3.md)，纵向证据见 [EVOLUTION](EVOLUTION.md)。历史已修复事项不作为当前缺陷登记。
+
+## 2026-11-16 · 本期改变接入判断的证据
+
+| 对应发现 | 新条件及业务影响 | 结论边界 |
+|---|---|---|
+| 数据与权限 | rc.2搜索默认API可附带截断的最后用户问题；可选终端开启后默认允许读取用户终端 | 分别告知出站通道与读取权限，不假定整段历史上传 |
+| 完成与恢复 | Team组件默认加载而模式默认关闭；子代理默认深度1、容量8，满额拒绝 | 分工责任和业务验收仍由上层承担，不能当自动排队系统 |
+| 文件与保留 | Office在宿主权限下解析；归档可清理符合条件的工作树 | 文件授权不等于解析隔离，归档不等于不可变交付 |
+| 版本一致性 | 子代理catalog与工具字段、Session.append、终端后端等变化 | 同存储进程与自定义包装器需协调迁移 |
+| 历史续接 | rc.3可选导入仅冷写会话，部分附件无字节，重复导入重复创建 | 非实时Router；继续会话的模型出站、部分写入和材料完整性需另核 |
+
+[网页API契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/web/web-deepseek-api/README.zh.md)、[终端契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/terminal-panel/README.zh.md)、[Team契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/team/agent-team/README.zh.md)、[子代理契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/subagent/subagent/README.zh.md)、[Office工具迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-alpha.3/office-operation-tools/guide.zh.md)、[归档工作树迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-rc.1/archive-worktrees/guide.zh.md)、[名称与持久格式迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-alpha.3/subagent-names/guide.zh.md)、[Session.append迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-rc.1/session-append-overloads/guide.zh.md)、[历史导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/experimental/deepseek-chat-import/README.zh.md)。按P1验证数据／权限／保留和迁移，按P2观察协作与导入体验。静态证据没有提高运行成熟度结论，详情见[本期相邻版本报告](releases/v0.2.2-rc.3.md)；不另建重复问题台账。
 
 ## F-01 · 默认 Session Log 外发需要独立治理
 
