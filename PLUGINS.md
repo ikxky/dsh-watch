@@ -2,7 +2,7 @@
 
 **先确定工作缺少什么，再选择扩展。** 常用 Web 工作台本身已有文件与终端工具、计划、长目标、压缩、子代理、文件卡片和提醒；不需要把可选插件全部开启才形成可用的任务流程。可选能力更适合按需补齐：找回旧工作、保持终端任务、组织多个助手，或改善输入与阅读体验。[默认会话配置][standard]
 
-下文说明用户能增加什么能力，以及开启后需要接受的条件。插件在[14维评测框架](CAPABILITY-MAP.md)中作为能力实现依据；逐项支持状态与待验证问题只在[文末能力证据索引](CAPABILITY-MAP.md#evidence-index)维护。默认配置、版本比较和发行包证据仍由本页承载，避免重复登记。本轮核查 **2026-11-16**，覆盖 **0.2.2-rc.2／rc.3**，固定提交分别为 `ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c`／`38a6a5c965aa99ab525161efb7cc5cf1fe62fced`。旧记录保留原版本与日期，本期按rc.1→rc.2、rc.2→rc.3分别比较。19个精确npm样本静态校验通过，完整发行闭包与运行表现未验证。支持、证据与成熟度分开，未知保持待评。[本期相邻版本报告](releases/v0.2.2-rc.3.md)。既有能力与历史抽样仍保留 alpha.2 固定链接；各发布线的默认值、版本与条件以相应日期补充为准，不互相套用；仅静态阅读，未启用插件、安装运行环境或调用模型。
+下文说明用户能增加什么能力，以及开启后需要接受的条件。插件在[14维评测框架](CAPABILITY-MAP.md)中作为能力实现依据；逐项支持状态与待验证问题只在[文末能力证据索引](CAPABILITY-MAP.md#evidence-index)维护。默认配置、版本比较和发行包证据仍由本页承载，避免重复登记。本轮核查 **2026-11-23（北京时间期次）**，覆盖 **0.2.2-rc.4／rc.5及0.2.3-alpha.1／alpha.2**，均为预发布。最新固定提交为 `4b399c39a6d1479cd84ca591b4d7c88e24d38a96`。逐版本比较与证据限制见[本期相邻版本报告](releases/v0.2.3-alpha.2.md)；旧记录保留原版本条件，静态证据不作为运行成熟度验证。
 
 ## 想让助手找回之前做过的工作
 
@@ -104,6 +104,25 @@ rc.2随包可选15项、按需2项，CUA回归随包、旧实验Team组合退役
 
 接口迁移包括子代理名称／catalog格式、Team owner字段、Session.append批量重载、MCP动态注册撤回与PTC按超时计算的总调用额度。LiveShare为受信共享而非租户隔离。完整适用条件与场景判断只在[本期相邻版本报告](releases/v0.2.2-rc.3.md)展开；新插件名称不作为成熟度证据。
 
+## 2026-11-23 · 供给、默认状态与外部平台
+
+| 分类 | 本期状态 | 采用条件 |
+|---|---|---|
+| 核心与基础组合 | rc.5按模型路由选择搜索；alpha.1统一DeepSeek鉴权、默认Node PTC内存保留 | 自定义凭据与工具包装器须迁移；非持久执行 |
+| 默认加载／启用 | 个性化推荐迁入Web与普通SDK；MCP账号能力进入相应Web装配 | 旧profile及用户关闭设置另核；账号作用域仍需治理 |
+| 官方随包可选 | alpha.1／alpha.2为17项：新增Timeline与cua-mcp，旧推荐组合退役；原按需目录仍2项 | Timeline、持久终端等默认关闭；随包不等于运行 |
+| 官方可选、另行安装配置 | Linear、Notion、腾讯文档、飞书、企业微信、腾讯会议、钉钉 | 不在上述17项与2项目录中；对应外部平台授权与依赖独立 |
+| 显式替换后端 | 实验Session SQLite随CLI依赖提供，默认JSONL不变 | 首次读取可写入迁移数据，所有写者需协调；不同于查询索引／领域KV |
+| 第三方扩展 | 本期不纳入评测 | Git索引支持不代表来源可信，也不扩大公开研究范围 |
+
+[官方供给目录](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/util/official-bundles/src/bundles.ts)、[基础配置](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/bundle/base/cordis.patch.yml)、[Web配置](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/bundle/web-app/cordis.patch.yml)、[SDK配置](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/bundle/sdk-app/cordis.patch.yml)、[官方连接器分组](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/README.zh.md)、[SQLite会话持久化](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/session/session-persistence-sqlite/README.zh.md)。
+
+官方MCP连接器由托管服务提供工具，默认按需加载，依赖Web／Desktop管理器和授权；关闭或本地退出不代表远程撤权。CLI连接器依赖宿主平台与账号：企业微信固定@wecom/cli 1.3.4，共用终端默认机器人配置，关闭插件不删授权；飞书和腾讯会议有安装脚本审批条件，腾讯会议脚本会影响本机既有登录，钉钉还需组织允许CLI访问。上述仅为官方文档中的采用边界，本期未安装、授权或执行。[官方连接器分组](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/README.zh.md)、[企业微信契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/wecom/README.zh.md)、[MCP管理器](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/mcp/mcp-manager/README.zh.md)。
+
+Web远程登录入口需独立确认网络／TLS与owner凭据分享范围；可选Forge的GitLab提供方使用Host已登录的glab，外部写权限不随会话Shell位置变化。[远程登录与配对](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/client/remote-connection/README.zh.md)、[Forge GitLab提供方](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/forge-gitlab/README.zh.md)。
+
+Timeline启用后可替代Todo并额外生成报告，重开恢复可见投影而非外部执行。新增供给的版本按主tag／commit与manifest登记，没有独立发布证据就不虚构独立版本。具体接口与场景限制见[本期相邻版本报告](releases/v0.2.3-alpha.2.md)。
+
 ## 决定开启之前，先看影响范围
 
 插件可以由设置中的插件管理器选择，但供给方式不同：有些随安装提供而默认关闭，有些需另行安装，有些还需外部服务和认证。一次配置变化也可能影响多个会话，而不只改变当前对话。具体开关、安装步骤和可用工具应以实际版本为准；本项目只核对了配置与发行内容。
@@ -154,6 +173,32 @@ rc.2随包可选15项、按需2项，CUA回归随包、旧实验Team组合退役
 ## 发行包核验与版本纪律
 
 历史有两处证据限制仍影响版本追溯：alpha.2 的源码与 npm 发行包存在计划提示词文字差异；v0.1.3-alpha.1 的四个精确包样本不可取得。它们要求我们注明依据来自哪里，尚不能据此认定权限漏洞或撤包原因。
+
+### 2026-11-23 · rc.4／rc.5及0.2.3-alpha.1／alpha.2发行样本
+
+共19个精确npm归档（1／2／8／8），只下载、核hash、读取内容。全部SHA-512匹配registry dist.integrity，包内版本及40份YAML与对应固定源码字节一致；alpha.2 CLI包的Node要求也为`^24.22.3 || >=26.13.1`。下列SHA-256用于归档复核，不代表安装测试或完整依赖闭包验证。网页工具未读到registry元数据，授权云环境直接访问官方registry成功。
+
+| 包（统一@deepseek-ai/前缀） | 精确版本 | 归档 | SHA-256 |
+|---|---|---|---|
+| `dsh` | 0.2.2-rc.4 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.4.tgz) | `5544f3d343131eb142f79a29c3f474c54fb8aa55e5389afe895d1e1c09730884` |
+| `dsh` | 0.2.2-rc.5 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.5.tgz) | `67da5a3c458f46cd278e0eec6ad0e3a44e99fd13087c6f11a1b362268900a52c` |
+| `dsh-base` | 0.2.2-rc.5 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-base/-/dsh-base-0.2.2-rc.5.tgz) | `562f9909caf601b95105ccc18cd89888c69c3cae9cf76f310db59c09f699fba7` |
+| `dsh` | 0.2.3-alpha.1 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.3-alpha.1.tgz) | `cbf6f22f8c621b0f3c3e9a24eb5934c0d4641db58a90562d32f377bd2ce04fb3` |
+| `dsh-base` | 0.2.3-alpha.1 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-base/-/dsh-base-0.2.3-alpha.1.tgz) | `c8a29afacd9c1ed04e54dbd41448e7e831288f2b38698ed843cb71c313db653d` |
+| `dsh-web-app` | 0.2.3-alpha.1 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-web-app/-/dsh-web-app-0.2.3-alpha.1.tgz) | `1fb0d18695c1688e5c4efb76a070b718faed724014de6fe0ed021c2b05094c5b` |
+| `dsh-timeline` | 0.2.3-alpha.1 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-timeline/-/dsh-timeline-0.2.3-alpha.1.tgz) | `4fa7061f584506f89d7228167bea61a5b124aba66979caf91360a54ae1b531f0` |
+| `dsh-wecom` | 0.2.3-alpha.1 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-wecom/-/dsh-wecom-0.2.3-alpha.1.tgz) | `3b6d79dd94e48bc1079b05a6a473c79399bd012514f0f4bb773464d36ef86ccb` |
+| `dsh-session-persistence-sqlite` | 0.2.3-alpha.1 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-session-persistence-sqlite/-/dsh-session-persistence-sqlite-0.2.3-alpha.1.tgz) | `57d264bc3927b2ce206d85ce6f4fdc923fb5bda62599cf321200ef74ee613661` |
+| `dsh-mcp-manager` | 0.2.3-alpha.1 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-mcp-manager/-/dsh-mcp-manager-0.2.3-alpha.1.tgz) | `9b430d7217fbfe05e0b1617907a536f0ce4fbe147ea2b258e592b38d4b511b08` |
+| `dsh-ptc-runtime-node` | 0.2.3-alpha.1 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-ptc-runtime-node/-/dsh-ptc-runtime-node-0.2.3-alpha.1.tgz) | `98dbfdf5ba8627ab44372e62a90a4cc43d55aa6020d0ace57ff58ebf3bed8db6` |
+| `dsh` | 0.2.3-alpha.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.3-alpha.2.tgz) | `9900793a077ffa6c9794f7349c7c69120cd6a24dec4163837a7256167e61d250` |
+| `dsh-base` | 0.2.3-alpha.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-base/-/dsh-base-0.2.3-alpha.2.tgz) | `01d03e2169e3b5c69a82d7fe11b464273d943f073c723d1b92c6c6b89f0d349d` |
+| `dsh-web-app` | 0.2.3-alpha.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-web-app/-/dsh-web-app-0.2.3-alpha.2.tgz) | `b0bc1e61d6e3e12343a75623e4045b497e78aca7782c32e1a0c51a028f7cbf3e` |
+| `dsh-timeline` | 0.2.3-alpha.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-timeline/-/dsh-timeline-0.2.3-alpha.2.tgz) | `092b57d3a7856919f6f52d725ed7da3f80249a781fc9be8140797c7ebccd469d` |
+| `dsh-wecom` | 0.2.3-alpha.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-wecom/-/dsh-wecom-0.2.3-alpha.2.tgz) | `89632beb9ba94aaba21e85a82b2d88995e5cbb1678a07b5526b99e5cb528f0e7` |
+| `dsh-session-persistence-sqlite` | 0.2.3-alpha.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-session-persistence-sqlite/-/dsh-session-persistence-sqlite-0.2.3-alpha.2.tgz) | `e0dc884bafacc180da638b22eb5f53f3c9ff9bd795f89b8d92b870bd66c5ddb6` |
+| `dsh-mcp-manager` | 0.2.3-alpha.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-mcp-manager/-/dsh-mcp-manager-0.2.3-alpha.2.tgz) | `a8566e8af22f22f22fc6826152ada870393d423ae73a0b354bfc6f95440dc6c3` |
+| `dsh-ptc-runtime-node` | 0.2.3-alpha.2 | [tarball](https://registry.npmjs.org/@deepseek-ai/dsh-ptc-runtime-node/-/dsh-ptc-runtime-node-0.2.3-alpha.2.tgz) | `9c2cf1c615e1a824df548422d7ac833d9c58ac3bba2f1d59fcce003ad1d5e829` |
 
 ### 2026-11-16 · rc.2／rc.3静态发行样本
 

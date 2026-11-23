@@ -4,7 +4,7 @@
 
 维度名称及00–13顺序采用 [LLM 101《Agent 产品设计总表》](https://llm101.ai/agent-product-101-product-design-checklist/) 的框架。下列定义、基本要求、成熟表现和 dsh 分析为本项目原创阐释；不复制文章的完整检查题或评分法。框架用于提出问题，dsh 事实仅依据本项目已核对的官方资料、固定源码与发行物。
 
-本轮核查 **2026-11-16**，覆盖 **0.2.2-rc.2／rc.3**，固定提交分别为 `ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c`／`38a6a5c965aa99ab525161efb7cc5cf1fe62fced`。旧记录保留原版本与日期，本期按rc.1→rc.2、rc.2→rc.3分别比较。19个精确npm样本静态校验通过，完整发行闭包与运行表现未验证。支持、证据与成熟度分开，未知保持待评。[本期相邻版本报告](releases/v0.2.2-rc.3.md)。
+本轮核查 **2026-11-23（北京时间期次）**，覆盖 **0.2.2-rc.4／rc.5及0.2.3-alpha.1／alpha.2**，均为预发布。最新固定提交为 `4b399c39a6d1479cd84ca591b4d7c88e24d38a96`。逐版本比较与证据限制见[本期相邻版本报告](releases/v0.2.3-alpha.2.md)；旧记录保留原版本条件，静态证据不作为运行成熟度验证。
 
 ## 评测维度总览
 
@@ -98,6 +98,8 @@ Web 支持从工作区会话输入任务和附件；它提供材料进入工作�
 
 **2026-11-16版本补充（rc.2／rc.3）：**rc.3可选历史导入仅owner可用，将导出ZIP冷写为会话，不发起模型请求；不是实时IM或Router。输入材料可能缺失字节，继续会话前应核对。[历史导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/experimental/deepseek-chat-import/README.zh.md)。证据为固定源码／文档与发行抽样，结论保持验证／观察，运行成熟度待评。
 
+**2026-11-23版本补充：**企业微信等连接器供现有会话使用外部服务，不证明IM入站；Web跨会话文本工具默认关闭且仅作用于同一运行时。[企业微信契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/wecom/README.zh.md)、[官方连接器分组](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/README.zh.md)、[Web配置](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/bundle/web-app/cordis.patch.yml)。支持条件按标注版本更新；证据为静态文档／配置／源码，运行成熟度待评，结论保持验证／观察。
+
 ### 评测结论与待验证事项
 
 **入口机制有局部支撑，跨入口的业务任务契约待评。** 已有资料可确认交互和程序入口；尚不能确认发起人、权限、附件和结果在多入口间完整一致。后续优先核对文件格式与大小提示、各入口权限差异，以及外部事件的持久性和重复处理责任。官方聊天入口维持待确认。
@@ -128,6 +130,8 @@ Web 可通过 `/plan` 进入计划模式，执行中可继续输入和请求取�
 **2026-11-09版本补充（alpha.3／rc.1）：**SDK计划命令可以等待审阅及获批后活动；文件补丁默认关闭，启用后的多文件提交不回滚。控制层仍需呈现部分效果和unknown，不能只读工具成功标志。关联CAP-CTL-01及CAP-RUN-03。 [本周固定证据与版本边界](releases/v0.2.2-rc.1.md)。证据为静态源码／文档与发行样本，未开展运行验证；本段不改变其他版本的默认值。
 
 **2026-11-16版本补充（rc.2／rc.3）：**rc.2可选终端被人输入／粘贴接管后Agent只读；关闭记录不结束已接管shell。PTC额度耗尽终止程序但不回滚已完成操作，停止语义仍需明确。[终端契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/terminal-panel/README.zh.md)、[PTC额度契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/core/tool-executor-ptc/README.zh.md)。证据为固定源码／文档与发行抽样，结论保持验证／观察，运行成熟度待评。
+
+**2026-11-23版本补充：**Timeline暂停／继续是Agent安全节点协作请求，不替代停止回合；PTC停止后的变量保留取决于确认与清理。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)、[Node PTC契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/ptc-runtime/ptc-runtime-node/README.zh.md)。支持条件按标注版本更新；证据为静态文档／配置／源码，运行成熟度待评，结论保持验证／观察。
 
 ### 评测结论与待验证事项
 
@@ -164,6 +168,8 @@ dsh 的工具权限请求可在支持交互的入口中呈现给操作者，计�
 
 **2026-11-16版本补充（rc.2／rc.3）：**终端接管把控制交还给人，但没有自动交回Agent的同一终端流程；新终端需重新开始。Team任务仍需要明确负责人，任务板变更不自动唤醒成员。[终端契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/terminal-panel/README.zh.md)、[Team契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/team/agent-team/README.zh.md)。证据为固定源码／文档与发行抽样，结论保持验证／观察，运行成熟度待评。
 
+**2026-11-23版本补充：**Timeline可围绕任务和报告讨论；连接器账号绑定需要用户参与，但宿主共享账号不等于多角色审批和责任归属。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)、[企业微信契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/wecom/README.zh.md)、[MCP管理器](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/mcp/mcp-manager/README.zh.md)。支持条件按标注版本更新；证据为静态文档／配置／源码，运行成熟度待评，结论保持验证／观察。
+
 ### 评测结论与待验证事项
 
 **单操作者介入有局部支撑，多角色责任流程待评。** 不能把模型自动评审或一般浏览器认证等同于业务批准者身份。下一步需明确哪些请求需要人、由谁接收、拒绝或超时后怎样处理，以及决定和继续执行之间如何留痕。现有证据不足处保留待评，不新增强制审批制度或假定 dsh 已实现企业审批。
@@ -198,6 +204,10 @@ dsh 的工具权限请求可在支持交互的入口中呈现给操作者，计�
 
 **2026-11-16版本补充（rc.2／rc.3）：**默认搜索提供者改变，原问题附带与凭据选择需明确；可选终端开启后默认读用户终端。Office在Host权限下解析，LiveShare不是租户隔离边界。文件先读防护与apply_patch仍默认关闭。[网页API契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/web/web-deepseek-api/README.zh.md)、[终端契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/terminal-panel/README.zh.md)、[Office工具迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-alpha.3/office-operation-tools/guide.zh.md)、[LiveShare边界](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/liveshare/README.zh.md)。证据为固定源码／文档与发行抽样，结论保持验证／观察，运行成熟度待评。
 
+**2026-11-23版本补充：**工作目录移动同步改变workspace-write边界；企业微信凭据与终端共用，MCP本地退出不远程撤销。默认文件观察防护与apply_patch仍关闭。[工作目录权限迁移](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/docs/upgrade-guide/v0.2.2-rc.4/workspace-write-boundary-follows-root/guide.zh.md)、[企业微信契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/wecom/README.zh.md)、[MCP管理器](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/mcp/mcp-manager/README.zh.md)、[基础配置](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/bundle/base/cordis.patch.yml)。支持条件按标注版本更新；证据为静态文档／配置／源码，运行成熟度待评，结论保持验证／观察。
+
+Web远程配对改善同一Host访问，不能当组织身份／租户隔离；可选Forge的GitLab操作使用宿主账号，需独立核对外部写授权。[远程登录与配对](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/client/remote-connection/README.zh.md)、[Forge GitLab提供方](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/forge-gitlab/README.zh.md)。均未实测。
+
 ### 评测结论与待验证事项
 
 **文件策略存在局部实现，企业权限与隔离成熟度待评。** 静态配置可解释入口差异，但不能证明目标环境中所有动作都受控。后续应按实际操作系统核对读写、网络、失败处理和凭据传递范围，再确认业务身份接入。当前没有独立安全验证，不从公开公告为空推导安全，也不将官方边界写成已复现漏洞。
@@ -230,6 +240,8 @@ dsh 会话支持读取和切换工作目录，但不会改变已有终端进程�
 **2026-11-09版本补充（alpha.3／rc.1）：**Forge统一面板与create_worktree，旧独立包选择不自动移除，关闭Forge也未必关闭旧工具。文件补丁可能留下部分效果，工作区状态需重新核对；这不新增不可变交付副本或下载保证。关联CAP-FILE-01／CAP-RUN-03。 [本周固定证据与版本边界](releases/v0.2.2-rc.1.md)。证据为静态源码／文档与发行样本，未开展运行验证；本段不改变其他版本的默认值。
 
 **2026-11-16版本补充（rc.2／rc.3）：**归档创建者会话可清理符合条件的工作树，分支／提交保留不等于全部文件保留。rc.3导入非图片附件只有元数据，缺失原始材料不形成完整交付。[归档工作树迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-rc.1/archive-worktrees/guide.zh.md)、[历史导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/experimental/deepseek-chat-import/README.zh.md)。证据为固定源码／文档与发行抽样，结论保持验证／观察，运行成熟度待评。
+
+**2026-11-23版本补充：**实验SQLite需显式启用，默认JSONL保留；导入后源JSONL不是最新完整备份。目录工具／委派参数移除，旧会话回原项目需核对材料路径。[SQLite会话持久化](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/session/session-persistence-sqlite/README.zh.md)、[目录工具迁移](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/docs/upgrade-guide/v0.2.2-rc.3/working-directory-tool-removed/guide.zh.md)。支持条件按标注版本更新；证据为静态文档／配置／源码，运行成熟度待评，结论保持验证／观察。
 
 ### 评测结论与待验证事项
 
@@ -265,6 +277,8 @@ dsh 会话支持读取和切换工作目录，但不会改变已有终端进程�
 **2026-11-09版本补充（alpha.3／rc.1）：**自动化管理升为Host范围，支持三种会话目标与编辑冲突复核；回执仍只证明持久入队。new目标可重叠且无并发上限，重复投递和业务验收仍需上层处理。SDK普通prompt与原生命令等待语义分别判断。关联CAP-RUN-02／CAP-RUN-04。 [本周固定证据与版本边界](releases/v0.2.2-rc.1.md)。证据为静态源码／文档与发行样本，未开展运行验证；本段不改变其他版本的默认值。
 
 **2026-11-16版本补充（rc.2／rc.3）：**子代理支持层级但默认深度1、容量8，满额拒绝而非排队；Team无跨进程任务协调。导入取消保留已写会话，重试可能重复，不能按全有全无处理。[子代理契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/subagent/subagent/README.zh.md)、[Team契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/team/agent-team/README.zh.md)、[历史导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/experimental/deepseek-chat-import/README.zh.md)。证据为固定源码／文档与发行抽样，结论保持验证／观察，运行成熟度待评。
+
+**2026-11-23版本补充：**Timeline保存任务与报告，不提供执行重放或业务回执；PTC跨调用内存并不跨恢复持久化。长任务续接仍需核对副作用与成果。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)、[Node PTC契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/ptc-runtime/ptc-runtime-node/README.zh.md)。支持条件按标注版本更新；证据为静态文档／配置／源码，运行成熟度待评，结论保持验证／观察。
 
 ### 评测结论与待验证事项
 
@@ -302,6 +316,8 @@ dsh 会话支持读取和切换工作目录，但不会改变已有终端进程�
 
 **2026-11-16版本补充（rc.2／rc.3）：**应向用户解释搜索原问题附带、终端读取范围、归档清理及导入缺失附件。界面卡片或“导入完成”不等于材料、执行历史和验收证据完整。[网页API契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/web/web-deepseek-api/README.zh.md)、[终端契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/terminal-panel/README.zh.md)、[归档工作树迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-rc.1/archive-worktrees/guide.zh.md)、[历史导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/experimental/deepseek-chat-import/README.zh.md)。证据为固定源码／文档与发行抽样，结论保持验证／观察，运行成熟度待评。
 
+**2026-11-23版本补充：**加权进度是Agent记录的解释性信号，不等于验收率；应告知额外报告调用、默认推荐、账号共用与迁移影响。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)、[Web配置](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/bundle/web-app/cordis.patch.yml)、[企业微信契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/wecom/README.zh.md)。支持条件按标注版本更新；证据为静态文档／配置／源码，运行成熟度待评，结论保持验证／观察。
+
 ### 评测结论与待验证事项
 
 **证据展示有局部基础，用户理解和责任表达待评。** 当前不能由计划、轨迹和安全说明的存在推导信任体验已经成熟。后续应以具体任务核对用户能否正确辨认文件版本、完成状态、批准后果和数据出站；界面是否提供了充分且及时的解释仍是开放问题。文档研究中的边界说明不等于这些说明已全部进入 dsh 产品界面。
@@ -331,6 +347,8 @@ dsh 提供会话用量统计和执行记录，Desktop 另有产品交互采集�
 主记录为[业务指标 CAP-OBS-03](#cap-obs-03)，依据[用量统计说明][stats]与[产品交互采集说明][telemetry]。交叉引用[完成语义 CAP-RUN-04](#cap-run-04)和[预算边界 CAP-OBS-04](#cap-obs-04)；Desktop 采集与普通 Web 的差异见[插件指南](PLUGINS.md#data-channels)。
 
 **2026-11-16版本补充（rc.2／rc.3）：**PTC按超时计算工具调用总额度，仅限制单程序；无超时时无有限额度。子代理容量也不是金额预算，导入不带原始token用量，业务成本指标仍待评。[PTC额度契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/core/tool-executor-ptc/README.zh.md)、[子代理契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/subagent/subagent/README.zh.md)、[历史导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/experimental/deepseek-chat-import/README.zh.md)。证据为固定源码／文档与发行抽样，结论保持验证／观察，运行成熟度待评。
+
+**2026-11-23版本补充：**Timeline报告额外消耗token；rc.5 Messages搜索免按次收费仍按模型token计费。局部进度与调用额度不补齐业务收益和整项预算指标。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)、[按模型选择搜索](https://github.com/deepseek-ai/deepseek-harness/blob/9c2670d3bce5275e0d1610272958121af87787bb/docs/upgrade-guide/v0.2.2-rc.4/web-search-deepseek-model-default/guide.zh.md)。支持条件按标注版本更新；证据为静态文档／配置／源码，运行成熟度待评，结论保持验证／观察。
 
 ### 评测结论与待验证事项
 
@@ -396,6 +414,8 @@ Session 事件、Trajectory 和用量统计提供执行回看基础，深层诊�
 
 **2026-11-16版本补充（rc.2／rc.3）：**导入转换部分工具状态且不含原始用量，不能作为原系统完整执行审计；MCP状态与探测能帮助局部诊断，但无OAuth身份流程，组织审计仍需上层补充。[历史导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/experimental/deepseek-chat-import/README.zh.md)、[MCP管理器](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/mcp/mcp-manager/README.zh.md)。证据为固定源码／文档与发行抽样，结论保持验证／观察，运行成熟度待评。
 
+**2026-11-23版本补充：**Timeline将任务／报告／讨论写入日志并重开投影；它增加可见记录，不能视作外部执行审计完整性。list_agents容量字段是观察，不预留资源。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)、[子代理控制接口](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/subagent/tool-subagent-control/README.zh.md)。支持条件按标注版本更新；证据为静态文档／配置／源码，运行成熟度待评，结论保持验证／观察。
+
 ### 评测结论与待验证事项
 
 **执行记录与查询有局部成熟表现，跨角色业务追踪待评。** 后续应核对用户视图、原始事件、后代和成本是否对应同一任务，导出如何选择后代与附件，以及敏感记录的访问和保留责任。不能把记录完整性、审计合规和界面可理解性合并为一个“有 trace”的结论。
@@ -432,6 +452,8 @@ dsh 的持久会话与修复处理区分未启动和结果未知，帮助续接�
 **2026-11-09版本补充（alpha.3／rc.1）：**自动化的Session flush与任务确认独立，故障可能重复；apply_patch预检与提交分开，提交失败不回滚。SDK等待超时不停止运行时。可靠性需在明确版本与副作用下验证，不能由修复数量推断。关联CAP-RUN-03／CAP-RUN-02。 [本周固定证据与版本边界](releases/v0.2.2-rc.1.md)。证据为静态源码／文档与发行样本，未开展运行验证；本段不改变其他版本的默认值。
 
 **2026-11-16版本补充（rc.2／rc.3）：**子代理新catalog要求共享存储的进程同步升级；归档清理和导入部分写入要求独立对账。发行说明的Windows更新修复尚未运行验证，19个发行样本不能证明恢复可靠性。[名称与持久格式迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-alpha.3/subagent-names/guide.zh.md)、[归档工作树迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-rc.1/archive-worktrees/guide.zh.md)、[历史导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/experimental/deepseek-chat-import/README.zh.md)。证据为固定源码／文档与发行抽样，结论保持验证／观察，运行成熟度待评。
+
+**2026-11-23版本补充：**SQLite持久化迁移、PTC停止／清理和工作目录恢复均需独立验证；alpha.2提高宿主Node要求，打包二进制只记录官方说明未运行验证。[SQLite会话持久化](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/session/session-persistence-sqlite/README.zh.md)、[Node PTC契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/ptc-runtime/ptc-runtime-node/README.zh.md)、[目录工具迁移](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/docs/upgrade-guide/v0.2.2-rc.3/working-directory-tool-removed/guide.zh.md)、[Node迁移说明](https://github.com/deepseek-ai/deepseek-harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/docs/upgrade-guide/v0.2.3-alpha.1/node-24-22-3/guide.zh.md)。支持条件按标注版本更新；证据为静态文档／配置／源码，运行成熟度待评，结论保持验证／观察。
 
 ### 评测结论与待验证事项
 
@@ -480,6 +502,10 @@ dsh 可通过插件组合执行循环、模型、工具、持久化和界面，�
 
 **2026-11-16版本补充（rc.2／rc.3）：**Team进入基础装配但模式仍默认关闭；Web新增MCP管理器，Office与可选终端依赖具体宿主。rc.3增加可选导入，LiveShare依赖另部署服务；供给数量与平台治理成熟度分开。[Team契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/team/agent-team/README.zh.md)、[MCP管理器](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/mcp/mcp-manager/README.zh.md)、[Office工具迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-alpha.3/office-operation-tools/guide.zh.md)、[终端契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/terminal-panel/README.zh.md)、[LiveShare边界](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/liveshare/README.zh.md)、[rc.3供给目录](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/util/official-bundles/src/bundles.ts)。证据为固定源码／文档与发行抽样，结论保持验证／观察，运行成熟度待评。
 
+**2026-11-23版本补充：**官方连接器分为托管MCP与宿主CLI，需另行安装授权；MCP新增OAuth更新上期版本限制。Git索引扩大来源接入，不提供企业发布治理保证。[官方连接器分组](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/README.zh.md)、[MCP管理器](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/mcp/mcp-manager/README.zh.md)、[插件索引契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/boot/plugin-market/README.zh.md)。支持条件按标注版本更新；证据为静态文档／配置／源码，运行成熟度待评，结论保持验证／观察。
+
+Web远程配对改善同一Host访问，不能当组织身份／租户隔离；可选Forge的GitLab操作使用宿主账号，需独立核对外部写授权。[远程登录与配对](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/client/remote-connection/README.zh.md)、[Forge GitLab提供方](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/forge-gitlab/README.zh.md)。均未实测。
+
 ### 评测结论与待验证事项
 
 **共享运行机制有局部成熟表现，企业平台成熟度待评。** 当前适合借鉴可组合执行与能力服务，不将本地插件管理解释为完整组织治理。后续需核对目标入口的实际工具、权限和依赖，连接器故障与模型兼容，及配置升级对运行任务的影响。已发现的发行文字差异和历史包缺口保留为证据限制，不据此泛化为供应链故障。
@@ -519,6 +545,8 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 **2026-11-09版本补充（alpha.3／rc.1）：**Host自动化和SDK人工节点扩大组合能力；没有任务级授权、投递去重或验收成功率新证据，故不提高无人值守采用等级。默认文件新鲜度防护减少，需按目标风险显式配置与验证。交叉引用04、06、11维，维持借鉴／验证／观察结论。 [本周固定证据与版本边界](releases/v0.2.2-rc.1.md)。证据为静态源码／文档与发行样本，未开展运行验证；本段不改变其他版本的默认值。
 
 **2026-11-16版本补充（rc.2／rc.3）：**更易开启协作不扩大默认委派授权。PTC额度只控制局部程序，已完成效果不回滚；任务总费用、成果验收与受信共享的责任仍由上层明确。[Team契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/team/agent-team/README.zh.md)、[PTC额度契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/core/tool-executor-ptc/README.zh.md)、[LiveShare边界](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/liveshare/README.zh.md)。证据为固定源码／文档与发行抽样，结论保持验证／观察，运行成熟度待评。
+
+**2026-11-23版本补充：**Timeline进度、内存保留和更多外部工具不构成自主等级提升证据；跨会话动作、共享账号及额外模型调用仍需明确授权范围。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)、[Node PTC契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/ptc-runtime/ptc-runtime-node/README.zh.md)、[企业微信契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/wecom/README.zh.md)、[Web配置](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/bundle/web-app/cordis.patch.yml)。支持条件按标注版本更新；证据为静态文档／配置／源码，运行成熟度待评，结论保持验证／观察。
 
 ### 评测结论与待验证事项
 
@@ -568,6 +596,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**rc.2 Session.append支持批量元组，包装器需适配；恢复子代理应从根会话进入。[Session.append迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-rc.1/session-append-overloads/guide.zh.md)、[子代理契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/subagent/subagent/README.zh.md)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
 
 
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**SDK恢复可显式覆盖permissionMode，省略保持历史权限，已有提醒恢复等情况拒绝覆盖；[SDK恢复权限契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/sdk/server/README.zh.md)。接口迁移需核对子代理返回、分叉来源及提示时区，不能视作运行恢复保证。[子代理控制接口](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/subagent/tool-subagent-control/README.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
+
+
 <a id="cap-in-03"></a>
 
 ### CAP-IN-03 · 官方 IM 会话与附件入口
@@ -577,6 +608,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 条件为固定版本产品与插件资料检索范围。本轮未确认官方 Slack、飞书等运行入口；不据此断言不存在社区接入。
 
 依据：[产品说明][readme]、[包目录][packages]。后续核验：是否有已发布、可验证的官方 IM 包及收件／附件契约？
+
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**新增企业微信官方会话操作插件，但未确认个人微信或群消息入站；本条入口支持结论不因此升级。[企业微信契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/wecom/README.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
+
 
 <a id="cap-in-04"></a>
 
@@ -601,6 +635,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 **更新：2026-11-09，0.2.2-alpha.3／rc.1。** 完整SDK的run(/plan <task>)等待计划审阅及获批后活动，计划正文在问题detail中；计划不改变权限。新增SDK路径为已读源码／文档，历史Web证据等级不因此改写。下一步验证审阅取消和后续执行日志。 [固定版本证据](https://github.com/deepseek-ai/deepseek-harness/blob/66491b05e3f05ad35bcdd4f6cd7ed26041d9e3db/packages/sdk/client/README.zh.md)、[本周固定证据与版本边界](releases/v0.2.2-rc.1.md)。支持状态和唯一主归属保持，未运行验证。
 
 
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**Timeline启用后可替代Todo，记录加权任务树；默认关闭，计划记录不等于业务验收。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
+
+
 <a id="cap-ctl-02"></a>
 
 ### CAP-CTL-02 · 运行中插话、暂停与取消
@@ -612,6 +649,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 依据：[执行循环源码][loop-source]、[执行与恢复说明][loop]。后续核验：取消与新消息、慢工具、子任务完成同时发生时的优先级是什么？
 
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**rc.2可选终端人类接管后Agent只读，工具关闭不结束已接管shell。[终端契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/terminal-panel/README.zh.md)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
+
+
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**Timeline暂停请求与停止回合分开；PTC取消／超时的内存保留由停止确认和清理决定。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)、[Node PTC契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/ptc-runtime/ptc-runtime-node/README.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
 
 
 <a id="cap-ctl-03"></a>
@@ -647,6 +687,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**Office文件输入授权与Host进程解析边界分别评估；不继承Shell沙箱。[Office工具迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-alpha.3/office-operation-tools/guide.zh.md)、[Office运行边界](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/document/office-kit/README.zh.md)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
 
 
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**workspace-write跟随当前Session目录，工作树Git写入可能需要额外授权；不默认扩权。[工作目录权限迁移](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/docs/upgrade-guide/v0.2.2-rc.4/workspace-write-boundary-follows-root/guide.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
+
+
 <a id="cap-sec-02"></a>
 
 ### CAP-SEC-02 · 隔离模型与工具可用的凭据
@@ -659,6 +702,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 **更新：2026-10-19，rc.2／`687f282e8625c6b8d11ff58211a90524be2e4317`。** Web／Desktop 已保存凭据优先，Headless 默认禁用本地凭据；这改变来源选择，不改变同用户工具可读的隔离限制。[凭据优先级](https://github.com/deepseek-ai/deepseek-harness/blob/687f282e8625c6b8d11ff58211a90524be2e4317/packages/credentials/credentials-local/README.zh.md)、[Headless 配置](https://github.com/deepseek-ai/deepseek-harness/blob/687f282e8625c6b8d11ff58211a90524be2e4317/packages/bundle/headless/cordis.patch.yml)。显示遮罩不能替代出站治理，见[04权限模型](#dimension-04)。
 
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**默认搜索改为网页API，账号／Key路由与附带问题字段需按配置核验。[网页API契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/web/web-deepseek-api/README.zh.md)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
+
+
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**统一ctx.deepseekAuth需迁移自定义组合；CLI共享凭据和OAuth生命周期须分别治理。[DeepSeek请求鉴权迁移](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/docs/upgrade-guide/v0.2.2-rc.3/deepseek-request-auth/guide.zh.md)、[企业微信契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/wecom/README.zh.md)、[MCP管理器](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/mcp/mcp-manager/README.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
 
 
 <a id="cap-sec-03"></a>
@@ -687,6 +733,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 
 
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**归档可清理符合条件的创建工作树，保留分支不等于保留所有工作文件。[归档工作树迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-rc.1/archive-worktrees/guide.zh.md)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
+
+
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**模型目录工具与委派cwd参数移除，旧记录恢复到原项目；Host／SDK与工作树入口负责移动目录。[目录工具迁移](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/docs/upgrade-guide/v0.2.2-rc.3/working-directory-tool-removed/guide.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
 
 
 <a id="cap-file-02"></a>
@@ -766,6 +815,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**导入增加可检索历史的材料来源，不等于启用会话搜索或长期记忆；重复导入创建重复会话。[历史导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/experimental/deepseek-chat-import/README.zh.md)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
 
 
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**会话检索仍为可选；Timeline投影和SQLite持久化不是自动长期记忆。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)、[SQLite会话持久化](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/session/session-persistence-sqlite/README.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
+
+
 <a id="cap-ctx-03"></a>
 
 ### CAP-CTX-03 · 外接长期记忆与管理其生命周期
@@ -818,6 +870,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**导入取消／错误保留已写入内容，子代理catalog升级有旧版本读取限制。[历史导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/experimental/deepseek-chat-import/README.zh.md)、[名称与持久格式迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-alpha.3/subagent-names/guide.zh.md)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
 
 
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**默认PTC内存不落盘；实验SQLite迁移保留旧JSONL但后续事件只在数据库；Timeline重开仅恢复可见记录。[Node PTC契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/ptc-runtime/ptc-runtime-node/README.zh.md)、[SQLite会话持久化](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/session/session-persistence-sqlite/README.zh.md)、[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
+
+
 <a id="cap-run-04"></a>
 
 ### CAP-RUN-04 · 等待子树完成并形成业务回执
@@ -835,6 +890,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**Team任务板和子树完成仍不表示业务验收；任务变化需消息唤醒空闲成员。[Team契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/team/agent-team/README.zh.md)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
 
 
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**任务树进度与已保存报告不等于子树业务验收或外部效果对账。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
+
+
 <a id="cap-col-01"></a>
 
 ### CAP-COL-01 · 创建、fork 与继续子代理
@@ -849,6 +907,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 
 
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**默认深度1、全树容量8，满额拒绝；名称与工具参数、持久格式需协调迁移。[子代理契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/subagent/subagent/README.zh.md)、[名称与持久格式迁移](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/docs/upgrade-guide/v0.2.2-alpha.3/subagent-names/guide.zh.md)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
+
+
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**list_agents返回running、limit和agents，容量观察不预留名额；调用方需适配结构。[子代理控制接口](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/subagent/tool-subagent-control/README.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
 
 
 <a id="cap-col-02"></a>
@@ -885,6 +946,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**rc.2／rc.3可选目录分别15／16，按需均2；旧Team组合退役，新增导入随包关闭。[rc.2供给目录](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/util/official-bundles/src/bundles.ts)、[rc.3供给目录](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/util/official-bundles/src/bundles.ts)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
 
 
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**随包可选17项／旧按需2项之外新增7个官方连接器包，需另行安装配置；第三方不纳入本期评测。[官方供给目录](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/util/official-bundles/src/bundles.ts)、[官方连接器分组](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/README.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
+
+
 <a id="cap-ext-02"></a>
 
 ### CAP-EXT-02 · 复用外部 command hooks
@@ -906,6 +970,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 依据：[外部工具连接说明][mcp]。后续核验：重连后目录变化、取消、分页失败与认证刷新如何影响运行任务？
 
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**Web新增管理器，动态注册随插件dispose撤回；清理失败和OAuth缺口仍有限制。[MCP管理器](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/mcp/mcp-manager/README.zh.md)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
+
+
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**alpha.1新增MCP OAuth、刷新与按需工具模式；本地退出不远程撤销令牌，Host共享范围与清理失败限制仍在。[MCP管理器](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/mcp/mcp-manager/README.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
 
 
 <a id="cap-mod-01"></a>
@@ -953,6 +1020,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**导入转换记录不含完整原始状态与token用量，不作为原系统审计证据。[历史导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/38a6a5c965aa99ab525161efb7cc5cf1fe62fced/packages/experimental/deepseek-chat-import/README.zh.md)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
 
 
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**Timeline增加任务、报告及讨论日志与投影；不证明执行重放，报告会额外调用模型。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
+
+
 <a id="cap-obs-02"></a>
 
 ### CAP-OBS-02 · 借助上游测试核对能力契约
@@ -975,6 +1045,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 
 **更新：2026-10-26，rc.3／`1f81c047fc48fa190a683e469daa699857e9afe8`。** Desktop新增有限交互字段，普通Web不装配；仍无业务验收、恢复质量统计承诺，状态维持待确认。[Desktop 事件边界](https://github.com/deepseek-ai/deepseek-harness/blob/1f81c047fc48fa190a683e469daa699857e9afe8/packages/client/product-analytics/README.zh.md)。既有支持状态和主归属不变，未增加运行验证。
 
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**Timeline加权进度是任务记录指标，不是已完成的业务验收、恢复质量或收益度量。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
+
+
 <a id="cap-obs-04"></a>
 
 ### CAP-OBS-04 · 统一限制整项任务费用
@@ -987,6 +1060,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 **更新：2026-10-19，rc.2／`687f282e8625c6b8d11ff58211a90524be2e4317`。** 新 API 没有辅助模型 token，不等于没有抓取服务或结果上下文成本，整项任务预算仍待确认。[Search／Fetch 固定说明](https://github.com/deepseek-ai/deepseek-harness/blob/687f282e8625c6b8d11ff58211a90524be2e4317/packages/web/web-deepseek-api/README.zh.md)。
 
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**PTC按超时计算局部调用额度，不是任务总费用上限；无截止时间时也无有限额度。[PTC额度契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/core/tool-executor-ptc/README.zh.md)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
+
+
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**Timeline报告与Messages搜索有额外token费用，仍未确认整项任务统一预算上限。[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)、[按模型选择搜索](https://github.com/deepseek-ai/deepseek-harness/blob/9c2670d3bce5275e0d1610272958121af87787bb/docs/upgrade-guide/v0.2.2-rc.4/web-search-deepseek-model-default/guide.zh.md)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
 
 
 <a id="cap-dep-01"></a>
@@ -1003,6 +1079,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 
 
 **更新：2026-11-16，0.2.2-rc.2／rc.3。**可选侧栏终端依赖Web／Desktop控制服务，LiveShare另需部署外部服务，不类推Headless。[终端契约](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/terminal-panel/README.zh.md)、[LiveShare边界](https://github.com/deepseek-ai/deepseek-harness/blob/ddac96760b6edf8fa0fe17cbdcf0b512f4c12b2c/packages/experimental/liveshare/README.zh.md)。主归属与既有支持分类不变；新增条件为静态证据，运行成熟度待评。
+
+
+**更新：2026-11-23，rc.4／rc.5及0.2.3-alpha.1／alpha.2。**alpha.2宿主Node要求^24.22.3 || >=26.13.1，排除25.x；内置运行时版本仅按官方说明，未验二进制。[Node迁移说明](https://github.com/deepseek-ai/deepseek-harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/docs/upgrade-guide/v0.2.3-alpha.1/node-24-22-3/guide.zh.md)、[根manifest](https://github.com/deepseek-ai/deepseek-harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/package.json)。主归属与既有支持分类保留，新增条件的运行成熟度待评。
 
 
 <a id="cap-dep-02"></a>

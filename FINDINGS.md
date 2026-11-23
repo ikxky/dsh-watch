@@ -1,6 +1,18 @@
 # 关键发现与机会
 
-当前覆盖0.2.2-rc.2与rc.3（2026-11-16）；历史F-01～F-06和逐周证据保留原归属，新条件只适用于标注版本。以下是公开资料与静态源码分析，不是已复现漏洞清单。没有本项目运行测试。背景能力见 [OVERVIEW](OVERVIEW.md)，版本变化见 [本轮分析](releases/v0.2.2-rc.3.md)，纵向证据见 [EVOLUTION](EVOLUTION.md)。历史已修复事项不作为当前缺陷登记。
+当前覆盖0.2.2-rc.4／rc.5与0.2.3-alpha.1／alpha.2（2026-11-23）；历史F-01～F-06和逐周证据保留原归属，新条件只适用于标注版本。以下是公开资料与静态源码分析，不是已复现漏洞清单。没有本项目运行测试。背景能力见 [OVERVIEW](OVERVIEW.md)，版本变化见 [本轮分析](releases/v0.2.3-alpha.2.md)，纵向证据见 [EVOLUTION](EVOLUTION.md)。历史已修复事项不作为当前缺陷登记。
+
+## 2026-11-23 · 进度、外部账号与迁移边界
+
+| 业务判断 | 本期变化 | 不应推导的结论 |
+|---|---|---|
+| 工作是否完成 | Timeline记录计划、阻塞和加权进度，报告额外调用模型 | 进度百分比不等于业务验收；重开投影不等于执行恢复 |
+| 数据发往哪里 | rc.5搜索按模型路由；alpha.1增加外部业务连接器与OAuth | 搜索不按次收费不等于无token成本；Host账号不等于会话隔离 |
+| 谁能接入任务 | 企业微信为官方CLI／技能插件；跨会话消息可选关闭 | 不是个人微信或群消息入站，未补齐持续Router |
+| 失败后如何续接 | PTC默认保留内存；实验SQLite需手工选择 | 内存不是持久状态，旧JSONL不包含导入后的新事件 |
+| 升级会改变什么 | 工作目录权限、凭据服务、接口返回结构和Node门槛改变 | 不保证旧插件、网关或共享存储进程无缝兼容 |
+
+[Timeline契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/experimental/timeline/README.zh.md)、[按模型选择搜索](https://github.com/deepseek-ai/deepseek-harness/blob/9c2670d3bce5275e0d1610272958121af87787bb/docs/upgrade-guide/v0.2.2-rc.4/web-search-deepseek-model-default/guide.zh.md)、[企业微信契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/connector/wecom/README.zh.md)、[MCP管理器](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/mcp/mcp-manager/README.zh.md)、[Node PTC契约](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/ptc-runtime/ptc-runtime-node/README.zh.md)、[SQLite会话持久化](https://github.com/deepseek-ai/deepseek-harness/blob/d98f5d68519215da48f3002da2cb9c9d2068d81d/packages/session/session-persistence-sqlite/README.zh.md)、[Node迁移说明](https://github.com/deepseek-ai/deepseek-harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/docs/upgrade-guide/v0.2.3-alpha.1/node-24-22-3/guide.zh.md)。按P1验证权限、凭据、出站和迁移，按P2观察进度体验与成本；静态证据不提高运行成熟度。详见[本期相邻版本报告](releases/v0.2.3-alpha.2.md)，既有F-01～F-06保留历史归属。
 
 ## 2026-11-16 · 本期改变接入判断的证据
 

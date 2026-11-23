@@ -1,6 +1,6 @@
 # DeepSeek Harness 发布演进
 
-截至 **2026-11-16**，完整Releases第1页39条、第2页为空，全部为预发布。最新为 **v0.2.2-rc.3（2026-11-13）**，前序为 **v0.2.2-rc.2（2026-11-11）**；最早仍为v0.1.0-rc.7。[完整API](https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=100&page=1)、[下一页](https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=100&page=2)。
+截至 **2026-11-23（北京时间期次）**，完整Releases第1页43条、第2页为空，全部为预发布。最新 **v0.2.3-alpha.2（2026-11-22 UTC）**；本期新增rc.4、rc.5、0.2.3-alpha.1与alpha.2。最早仍为v0.1.0-rc.7。[完整API](https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=100&page=1)。
 
 研究为官方 release、历史 tag 对应源码及文档的静态分析，没有安装、运行、模型调用或安全实测。**官方说明**不等于复现，**源码核实**只确认实现与配置，企业影响均为**推断**；缺少证据的能力保留为**未知**。当前使用姿态仍以借鉴、验证、观察为主。[当前基线](OVERVIEW.md)、[关键发现](FINDINGS.md)、[检查规则](TRACKING.md)
 
@@ -13,6 +13,8 @@
 2026-10-13 增补：[PLUGINS](PLUGINS.md) 按相同六个专题版本补查 manifest、默认加载配置和 npm 归档。插件演进同时记录供给方式、默认启用、工具／命令／hooks、实现与依赖变化；[CAPABILITY-MAP](CAPABILITY-MAP.md) 保存当前逐项状态，避免另建历史评分表。
 
 2026-11-16：rc.2主要改变默认装配与集成边界；rc.3增加可选历史迁移入口。支持面扩大仍不等于团队自动开启、完整附件迁移或安全成熟度提高。[本期相邻版本报告](releases/v0.2.2-rc.3.md)将两段实际增量分开，样本发行证据集中PLUGINS，旧记录保留。
+
+2026-11-23：演进重心扩展到可见进度和业务服务接入，同时继续调整执行与权限契约。可见任务树、OAuth和数据库均有清晰局部用途，但不自动形成业务验收、租户治理或持久执行平台。[本期相邻版本报告](releases/v0.2.3-alpha.2.md)分离四个版本的实际增量。
 
 ## 完整发布索引
 
@@ -59,6 +61,10 @@
 | [v0.2.2-rc.1](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.1) | 2026-11-04 | `66491b05e3f05` | [专题](releases/v0.2.2-rc.1.md) | 相对alpha.3：387份package.json变化；正文为累计摘要 |
 | [v0.2.2-rc.2](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.2) | 2026-11-11 | `ddac96760b6e` | [专题](releases/v0.2.2-rc.3.md) | 搜索默认值、Team与子代理接口、宿主Office、终端与归档迁移 |
 | [v0.2.2-rc.3](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.3) | 2026-11-13 | `38a6a5c965aa` | [专题](releases/v0.2.2-rc.3.md) | 默认关闭的历史会话导入；非实时渠道，Windows更新修复仅静态记录 |
+| [v0.2.2-rc.4](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.4) | 2026-11-17 | `3f321d32bfe3` | [专题](releases/v0.2.3-alpha.2.md) | 异常模型响应与Desktop LiveShare修复，未运行验证 |
+| [v0.2.2-rc.5](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.5) | 2026-11-18 | `9c2670d3bce5` | [专题](releases/v0.2.3-alpha.2.md) | 搜索按模型路由，免按次费仍有模型token成本 |
+| [v0.2.3-alpha.1](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.1) | 2026-11-22 | `d98f5d685192` | [专题](releases/v0.2.3-alpha.2.md) | Timeline、官方连接器、OAuth、PTC／工作目录／持久化迁移 |
+| [v0.2.3-alpha.2](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.2) | 2026-11-22 | `4b399c39a6d1` | [专题](releases/v0.2.3-alpha.2.md) | Node门槛收紧为24.x≥24.22.3或≥26.13.1 |
 
 
 候选版正文可能汇总多个 alpha 的变化。例如 v0.1.2-rc.1 和 v0.1.7-rc.1 含阶段汇总，不能据正文位置把已经存在的能力记为该 RC 首次引入。表中未见 v0.1.4，也不据此虚构缺失版本或解释未公开的发布决策。
