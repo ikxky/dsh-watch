@@ -2,7 +2,7 @@
 
 **先确定工作缺少什么，再选择扩展。** 常用 Web 工作台本身已有文件与终端工具、计划、长目标、压缩、子代理、文件卡片和提醒；不需要把可选插件全部开启才形成可用的任务流程。可选能力更适合按需补齐：找回旧工作、保持终端任务、组织多个助手，或改善输入与阅读体验。[默认会话配置][standard]
 
-下文说明用户能增加什么能力，以及开启后需要接受的条件。插件在[14维评测框架](CAPABILITY-MAP.md)中作为能力实现依据；逐项支持状态与待验证问题只在[文末能力证据索引](CAPABILITY-MAP.md#evidence-index)维护。默认配置、版本比较和发行包证据仍由本页承载，避免重复登记。本轮核查 **2026-11-23（北京时间期次）**，覆盖 **0.2.2-rc.4／rc.5及0.2.3-alpha.1／alpha.2**，均为预发布。最新固定提交为 `4b399c39a6d1479cd84ca591b4d7c88e24d38a96`。逐版本比较与证据限制见[本期相邻版本报告](releases/v0.2.3-alpha.2.md)；旧记录保留原版本条件，静态证据不作为运行成熟度验证。
+下文说明用户能增加什么能力，以及开启后需要接受的条件。插件在[14维评测框架](CAPABILITY-MAP.md)中作为能力实现依据；逐项支持状态与待验证问题只在[文末能力证据索引](CAPABILITY-MAP.md#evidence-index)维护。默认配置、版本比较和发行包证据仍由本页承载，避免重复登记。本轮核查 **2026-11-30（北京时间期次）**，新增 **v0.2.3-alpha.3**，仍为预发布。固定提交为 `841f76d3c51966375ebed9b25512ebce4ac02079`，与直接前版alpha.2比较。逐项变化与限制见[本期报告](releases/v0.2.3-alpha.3.md)；旧记录保留原版本条件，静态证据不作为运行成熟度验证。
 
 ## 想让助手找回之前做过的工作
 
@@ -123,6 +123,26 @@ Web远程登录入口需独立确认网络／TLS与owner凭据分享范围；可
 
 Timeline启用后可替代Todo并额外生成报告，重开恢复可见投影而非外部执行。新增供给的版本按主tag／commit与manifest登记，没有独立发布证据就不虚构独立版本。具体接口与场景限制见[本期相邻版本报告](releases/v0.2.3-alpha.2.md)。
 
+## 2026-11-30 · IM入站、语音数据流与供给变化
+
+以下均绑定v0.2.3-alpha.3／`841f76d3c51966375ebed9b25512ebce4ac02079`，插件包版本按主版本记录，不推定独立稳定版本。
+
+| 供给类别 | 本期现状 | 默认与依赖 |
+|---|---|---|
+| 核心／默认组合 | tool-fs的applyPatch未设置时跟随edit；普通SDK增加cordis_inspect和MCP管理器 | minimal例外、显式覆盖保留；SDK启动OAuth需另有网页入口和保存授权 |
+| 随安装提供、默认关闭 | OPTIONAL_BUNDLES由17增至20：新增Office只读预览、朗读、连接器管理页 | 功能启用、账号和平台支持分别判断；不是全部出厂启用 |
+| 官方另行安装、需配置 | IM组合及侧栏分支对话 | IM不在20项清单中；sources为空、无defaultDispatch时不投递任务 |
+| IM组合内部适配器 | 飞书/Lark长连接；QQ随组合提供但默认关闭 | 两者需平台应用与准入；组合未含企业微信入站 |
+| 官方业务连接器 | 飞书、企业微信、钉钉、腾讯会议、Notion、腾讯文档、Linear，共7项 | 单独安装配置；管理页新增不改变外部账号授权责任 |
+| 官方按需／外部平台 | Claude Code、Codex子代理仍2项；平台身份及服务由各提供方承担 | 不将这些外部产品算作dsh核心或本期新增 |
+| 第三方 | 本期不纳入官方插件核查 | 不读取私有索引或项目资料 |
+
+[固定供给目录](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/util/official-bundles/src/bundles.ts)、[IM组合](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/experimental/im-bundle/cordis.patch.yml)、[SDK配置](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/bundle/sdk-app/cordis.patch.yml)。
+
+已启用语音输入且未保存明确识别服务时，auto按DeepSeek云端、本地SenseVoice排序；有凭据会发生录音外发与计费。朗读将回复按段提交云端合成；Office只读预览依赖Desktop支持，不提供编辑／保存。[语音迁移](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/docs/upgrade-guide/v0.2.3-alpha.2/voice-input-cloud-default/guide.zh.md)、[朗读](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/experimental/read-aloud-bundle/README.zh.md)、[Office预览](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/experimental/office-frame-forwarding-bundle/README.zh.md)。
+
+工具注册表替换执行器、document_*工具改名、React 19及UI插槽迁移会影响自定义插件和允许列表。SQLite仍是实验选配，schema升级和recovery默认行为需先审备份回退。IM共享会话、去重及不确定发送边界集中见[本期报告](releases/v0.2.3-alpha.3.md)；没有运行装配或真实平台验证。
+
 ## 决定开启之前，先看影响范围
 
 插件可以由设置中的插件管理器选择，但供给方式不同：有些随安装提供而默认关闭，有些需另行安装，有些还需外部服务和认证。一次配置变化也可能影响多个会话，而不只改变当前对话。具体开关、安装步骤和可用工具应以实际版本为准；本项目只核对了配置与发行内容。
@@ -171,6 +191,24 @@ Timeline启用后可替代Todo并额外生成报告，重开恢复可见投影�
 更早的会话存储、协议与生命周期变化见 [EVOLUTION](EVOLUTION.md)。
 
 ## 发行包核验与版本纪律
+
+### 2026-11-30 · alpha.3静态发行样本
+
+9个精确npm包均为0.2.3-alpha.3；下载字节SHA-512均匹配registry dist.integrity，包内manifest版本与固定源码一致。5份包根YAML与源码逐字节一致。下列链接指向实际核验的精确tarball，SHA-256用于复核；没有安装或运行包，完整依赖闭包与二进制仍未覆盖。
+
+| 精确归档 | SHA-256 | 随包YAML对照 |
+|---|---|---|
+| [@deepseek-ai/dsh](https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.3-alpha.3.tgz) | `f1e2f139538f7e15fdf65880bee213171dfb60dd27e7225722d77227c18aec4c` | 无根YAML样本 |
+| [@deepseek-ai/dsh-base](https://registry.npmjs.org/@deepseek-ai/dsh-base/-/dsh-base-0.2.3-alpha.3.tgz) | `e71ff87d323b0f81c2973622e03ceb5255531c8cc6ca54353f949b9e44b061e4` | 1份一致 |
+| [@deepseek-ai/dsh-sdk-app](https://registry.npmjs.org/@deepseek-ai/dsh-sdk-app/-/dsh-sdk-app-0.2.3-alpha.3.tgz) | `f161156dc532dad3e7ec6ab8630325ea827d1fbfc19a60e5abe9a9cfb7eba788` | 1份一致 |
+| [@deepseek-ai/dsh-im-bundle](https://registry.npmjs.org/@deepseek-ai/dsh-im-bundle/-/dsh-im-bundle-0.2.3-alpha.3.tgz) | `03be1202120c460ced2dc48ccd15c125063978dfef42a61f939929833d0efa77` | 1份一致 |
+| [@deepseek-ai/dsh-im](https://registry.npmjs.org/@deepseek-ai/dsh-im/-/dsh-im-0.2.3-alpha.3.tgz) | `e973ccaa36d378753f97dd3ee68ab9aec15df66d52fe564b98913aed8b1de7c0` | 无根YAML样本 |
+| [@deepseek-ai/dsh-experimental-voice-input-bundle](https://registry.npmjs.org/@deepseek-ai/dsh-experimental-voice-input-bundle/-/dsh-experimental-voice-input-bundle-0.2.3-alpha.3.tgz) | `a7fd8dca6205ce6a576e6f594af657ed1245052a4bd59f1dfa3d8893547b921e` | 1份一致 |
+| [@deepseek-ai/dsh-read-aloud-bundle](https://registry.npmjs.org/@deepseek-ai/dsh-read-aloud-bundle/-/dsh-read-aloud-bundle-0.2.3-alpha.3.tgz) | `0f8292c0273022e0628eef7c28452ecb3f8a1f48e343df2dc2f981d89d341144` | 1份一致 |
+| [@deepseek-ai/dsh-session-persistence-sqlite](https://registry.npmjs.org/@deepseek-ai/dsh-session-persistence-sqlite/-/dsh-session-persistence-sqlite-0.2.3-alpha.3.tgz) | `9e7b7eb41191b56537d5c79ba62acd8a8a5b75a7d939e9383ff56a325d736cd6` | 无根YAML样本 |
+| [@deepseek-ai/dsh-tool-fs](https://registry.npmjs.org/@deepseek-ai/dsh-tool-fs/-/dsh-tool-fs-0.2.3-alpha.3.tgz) | `6ab0fdd1f488e1446db8708d1d853d7227cbd8e8d89862267650f92040e59613` | 无根YAML样本 |
+
+
 
 历史有两处证据限制仍影响版本追溯：alpha.2 的源码与 npm 发行包存在计划提示词文字差异；v0.1.3-alpha.1 的四个精确包样本不可取得。它们要求我们注明依据来自哪里，尚不能据此认定权限漏洞或撤包原因。
 

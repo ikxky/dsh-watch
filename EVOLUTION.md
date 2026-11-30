@@ -1,8 +1,14 @@
 # DeepSeek Harness 发布演进
 
-截至 **2026-11-23（北京时间期次）**，完整Releases第1页43条、第2页为空，全部为预发布。最新 **v0.2.3-alpha.2（2026-11-22 UTC）**；本期新增rc.4、rc.5、0.2.3-alpha.1与alpha.2。最早仍为v0.1.0-rc.7。[完整API](https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=100&page=1)。
+截至 **2026-11-30（北京时间期次）**，完整Releases第1页44条、第2页为空，全部为预发布。最新 **v0.2.3-alpha.3（2026-11-28 UTC）**，本期仅新增此版。最早仍为v0.1.0-rc.7。[完整API](https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=100&page=1)。
 
 研究为官方 release、历史 tag 对应源码及文档的静态分析，没有安装、运行、模型调用或安全实测。**官方说明**不等于复现，**源码核实**只确认实现与配置，企业影响均为**推断**；缺少证据的能力保留为**未知**。当前使用姿态仍以借鉴、验证、观察为主。[当前基线](OVERVIEW.md)、[关键发现](FINDINGS.md)、[检查规则](TRACKING.md)
+
+## 2026-11-30 · 官方IM入口与默认值再调整
+
+alpha.3相对alpha.2新增需单独安装的实验IM组合。飞书/Lark入站、组合内默认关闭的QQ与已有业务CLI连接器分开；显式分发可使用持久共享会话，但消息ACK、重投去重、模型执行及业务完成仍是不同阶段。历史“未确认IM入口”不能继续作为本版结论，企业微信入站则仍未确认。
+
+同版将apply_patch默认值改为跟随edit，已启用语音输入的auto模式优先云端，普通SDK增加检查与MCP装配；SQLite可选提供方和工具／客户端接口有不兼容迁移。供给清单由17个随附关闭组合增至20，另外2个按需子代理和7个官方连接器保持独立分类。详细条件见[本期报告](releases/v0.2.3-alpha.3.md)和[插件记录](PLUGINS.md)，不把1150个ahead提交或6287个变化路径当作功能数量。
 
 ## 核心判断
 

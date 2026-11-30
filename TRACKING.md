@@ -42,7 +42,7 @@
 
 ## 已登记发布
 
-2026-11-23期次查询完整Releases API：第1页43条、第2页为空，全部draft=false、prerelease=true。最新0.2.3-alpha.2；新增0.2.2-rc.4／rc.5与0.2.3-alpha.1／alpha.2。旧39条ID、updated_at、原始正文SHA-256及peeled commit均无漂移。时间线见[EVOLUTION](EVOLUTION.md)。
+2026-11-30期次查询完整Releases API：第1页44条、第2页为空，全部draft=false、prerelease=true。最新0.2.3-alpha.3，本期仅新增此版。旧43条ID、updated_at、原始正文SHA-256及peeled commit均无漂移。时间线见[EVOLUTION](EVOLUTION.md)。
 
 | 独立分析 | 选择原因与比较范围 |
 |---|---|
@@ -52,6 +52,8 @@
 | [v0.2.0-rc.2](releases/v0.2.0-rc.2.md) | 对比 rc.1；另明确回看 rc.1 相对 v0.1.7-rc.2 的阶段变化 |
 | [v0.2.1-alpha.1](releases/v0.2.1-alpha.1.md) | alpha.2的直接前身、插件与诊断重组；对比 v0.2.0-rc.2 |
 | [v0.2.1-alpha.2](releases/v0.2.1-alpha.2.md) | 历史增量；对比 alpha.1 |
+
+2026-11-30新增[alpha.3报告](releases/v0.2.3-alpha.3.md)，相对alpha.2核对IM入口、默认配置与兼容迁移。
 
 2026-11-23新增[本期相邻版本报告](releases/v0.2.3-alpha.2.md)，分别评估rc.4、rc.5、0.2.3-alpha.1与alpha.2。
 
@@ -63,7 +65,7 @@
 
 其余发布已读取 release 并解析 tag。对格式、模型协议、沙箱修复和默认配置等关键转折补充定向源码核查，但不声称每个版本都做了完整全景评估。各专题正文绑定当时 commit；比较基准与补充范围明确区分。
 
-正文指纹算法：API 返回的 `body` 字符串保持原始 CR/LF，UTF-8 编码后计算 SHA-256；不要先做 Markdown 格式化。以下登记全部43条以支持未来发现旧正文修改，公开 release ID 只是上游条目标识。
+正文指纹算法：API 返回的 `body` 字符串保持原始 CR/LF，UTF-8 编码后计算 SHA-256；不要先做 Markdown 格式化。以下登记全部44条以支持未来发现旧正文修改，公开 release ID 只是上游条目标识。
 
 ### 全部发布的固定 commit、release ID、更新时间与正文指纹
 
@@ -112,6 +114,7 @@
 | dsh-v0.2.2-rc.5 | `9c2670d3bce5275e0d1610272958121af87787bb` | 449981867 | 2026-11-18T12:51:39Z | `2e3e0d740b1a47c7c34e9ab47cb86548b0d1df16603b2a98d23bf980ddc2d76f` |
 | dsh-v0.2.3-alpha.1 | `d98f5d68519215da48f3002da2cb9c9d2068d81d` | 454164291 | 2026-11-22T06:40:15Z | `88de77133baaa98d8b09b7005b1ca6495f02cb1723e64c0e1c7953d3ef099116` |
 | dsh-v0.2.3-alpha.2 | `4b399c39a6d1479cd84ca591b4d7c88e24d38a96` | 454383540 | 2026-11-22T11:00:39Z | `f815868cbb48180e93c17e2476fb66a9889f6332f5bd82fd828c951dc9529a5c` |
+| dsh-v0.2.3-alpha.3 | `841f76d3c51966375ebed9b25512ebce4ac02079` | 461548522 | 2026-11-28T13:16:16Z | `4103353b3b82914ee18ec9b691d4e204d314f73686304e3457f1d88f5e99eded` |
 
 tag 核验应解析到 commit（例如 `tag^{commit}`），不能把 annotated tag 对象的 SHA 当作源码 commit。2026-11-02的alpha.2 peeled commit为 `f3803c96974ad4a94195fb97e5c637e9c2a3afe3`，RC支线rc.5为 `b830ec950faba0a46dda564be3e2d854afed94f1`；对象种类不同本身不是 tag 漂移证据。
 
@@ -131,7 +134,7 @@ CAPABILITY-MAP 使用固定结构：评测维度总览 → 00–13逐维分析 �
 
 所有 Markdown 直接显示，不使用折叠。PLUGINS 继续维护用户能力、默认组合、演进与发行物证据；README 和 OVERVIEW 提供评测阅读入口。历史报告保留既有结构与当时结论，仅在必要时修订链接。每轮检查00–13是否齐全且顺序一致、36项既有ID是否遗漏或重号、主归属是否唯一，以及来源和结论是否一致；新出现且可独立核验的能力才新增ID。
 
-## 最近检查
+## 2026-11-23检查记录
 
 - 期次：**2026-11-23（北京时间）**；有实质变化，维护七份主文档与一份合并报告。起点为远端公开提交`5e4858589e79783b22b2a0cd61c5d1e9fa6e17ef`，保留已有用户内容。
 - Releases：43条，第2页为空，全部预发布且非草稿。旧39条release ID、updated_at、原始body SHA-256和peeled commit均无漂移，四个新增tag均固定到源码提交。
@@ -165,3 +168,13 @@ CAPABILITY-MAP 使用固定结构：评测维度总览 → 00–13逐维分析 �
 1. 2026-11-23静态研究及19个发行样本已登记，完整发行证据仍待补；下一轮继续包含预发布、正文漂移与插件配置，无实质变化只登记状态并保持通知静默。
 2. 下一批优先补插件发行一致性、文件交付分层、任务恢复／完成及入口权限差异；具体问题按 CAPABILITY-MAP 的 ID 跟踪，并关联 F-01～F-06。当前仅进行公开资料与源码研究。
 3. 如另行开展运行验证，在隔离环境使用非敏感样本，单独记录平台、精确版本、配置、输入和失败证据；不把源码测试的存在写成本项目测试通过。
+
+## 最近检查（2026-11-30）
+
+- 远端起点：`cf511da6e99f2c53d95f8ff3b9cb265cfea37a58`。先读取七份主文档及全部12份既有版本报告；保留其他专项和历史编辑。
+- 全量发布：44条均为预发布，第2页为空；旧43条正文原始UTF-8 SHA-256、ID、更新时间及peeled commit一致。新增alpha.3固定commit见上表。
+- 比较：alpha.2→alpha.3 ahead 1150、behind 0；compare文件表300条不完整。完整源码归档逐路径字节比较6287处，其中454个package.json，不作为功能数量。
+- 静态归档SHA-256：alpha.2为`d1f98112f7802b63cc2c33ef3827daa2ab4daa137ca10eab282aa46dcf38de7b`；alpha.3为`8dc687a37941c16cbdd4e67b759feb48b616d49448f62cf3bc483f076d244ca1`。未执行归档代码。
+- 核查重点：IM来源／分发／去重／回执、applyPatch默认、语音云端、工作树权限、SQLite迁移、SDK及工具接口。9个npm样本及5份YAML一致性只登记在[发行证据](PLUGINS.md#发行包核验与版本纪律)。
+- 官方安全公告页未列公开公告，中英文SAFETY与alpha.2字节一致。REST assets为空，网页展开项为两种源码归档及attestation JSON；证明链、Desktop／Python二进制和完整依赖闭包未验证。
+- 结构检查：14维顺序、36个CAP-ID及唯一主归属保留，Markdown直接展开。仅公开来源静态研究，不安装运行、调用模型、执行包脚本或安全测试；第三方插件不纳入本期范围。IM支持状态更新不代表运行成熟度提升。
