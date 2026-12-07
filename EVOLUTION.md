@@ -1,8 +1,14 @@
 # DeepSeek Harness 发布演进
 
-截至 **2026-11-30（北京时间期次）**，完整Releases第1页44条、第2页为空，全部为预发布。最新 **v0.2.3-alpha.3（2026-11-28 UTC）**，本期仅新增此版。最早仍为v0.1.0-rc.7。[完整API](https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=100&page=1)。
+截至 **2026-12-07（北京时间期次）**，完整Releases第1页45条、第2页为空，全部为预发布。最新 **v0.2.3-alpha.4（2026-12-05 UTC）**，本期仅新增此版。最早仍为v0.1.0-rc.7。[完整API](https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=100&page=1)。
 
 研究为官方 release、历史 tag 对应源码及文档的静态分析，没有安装、运行、模型调用或安全实测。**官方说明**不等于复现，**源码核实**只确认实现与配置，企业影响均为**推断**；缺少证据的能力保留为**未知**。当前使用姿态仍以借鉴、验证、观察为主。[当前基线](OVERVIEW.md)、[关键发现](FINDINGS.md)、[检查规则](TRACKING.md)
+
+## 2026-12-07 · 中断续接与机器人分派
+
+alpha.4相对alpha.3新增随包关闭的会话续跑和Environment组合；前者重新加载后发送继续请求，后者按SSH主机路由支持环境的工具。PTC状态失效增加模型提醒，不等于旧内存还原。IM组合从静态适配器与全局默认分发变为运行时机器人管理及按来源分派；Telegram适配器另需装配，未进入当前机器人管理平台。
+
+Session日志向自定义模型主机上传改为显式允许，Session服务／数据拆分、Cordis事件错误和环境协议需迁移。npm alpha与latest／next及桌面三渠道分别记录，不能因渠道名改称稳定发布。固定差异及验证范围见[本期报告](releases/v0.2.3-alpha.4.md)；历史记录保留当时条件。
 
 ## 2026-11-30 · 官方IM入口与默认值再调整
 

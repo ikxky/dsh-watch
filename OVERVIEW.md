@@ -6,9 +6,11 @@
 
 本页保留产品定位与选型概览。系统评测从[14维总览](CAPABILITY-MAP.md#评测维度总览)开始，按00–13逐维阅读定义、判断依据、当前表现和待验证事项，再到[36项能力证据索引](CAPABILITY-MAP.md#evidence-index)核对支持状态；扩展条件与演进仍在[插件指南](PLUGINS.md)。框架要求、已有能力和运行成熟度分别判断，未查明处保持待评。
 
-本轮核查 **2026-11-30（北京时间期次）**，新增 **v0.2.3-alpha.3**，仍为预发布。固定提交为 `841f76d3c51966375ebed9b25512ebce4ac02079`，与直接前版alpha.2比较。逐项变化与限制见[本期报告](releases/v0.2.3-alpha.3.md)；旧记录保留原版本条件，静态证据不作为运行成熟度验证。
+本轮核查 **2026-12-07（北京时间期次）**，新增 **v0.2.3-alpha.4**，仍为预发布。固定提交为 `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`，与直接前版alpha.3比较。npm alpha指向此版，latest／next仍为0.2.2-rc.5；渠道名不代表稳定性。逐项变化与限制见[本期报告](releases/v0.2.3-alpha.4.md)；旧记录保留原版本条件，静态证据不作为运行成熟度验证。
 
-本期可以开始评估飞书/Lark聊天发起任务的官方实验入口，但需要另行安装、明确准入和分发，且默认分发共用一个会话。产品接入应先确定跨聊天数据范围和业务完成回执。升级还需关注语音自动模式的云端外发、apply_patch工具集变化、可选SQLite数据库回退和插件API兼容；这些是采用条件，不构成生产成熟度结论。[本期报告](releases/v0.2.3-alpha.3.md)。
+本期的产品改善是让中断后的继续决定、机器人接入与工具执行位置更明确。会话续跑需先启用；IM从alpha.3的全局默认分发转为按机器人／来源分派，但同一规则下的聊天仍共享上下文；远程工具不会搬走本地文件树和模型。应先验证中断副作用对账、跨聊天数据范围和主机选择，再判断能否用于具体业务。[本期报告](releases/v0.2.3-alpha.4.md)。
+
+2026-11-30版本中可以开始评估飞书/Lark聊天发起任务的官方实验入口，但需要另行安装、明确准入和分发，且默认分发共用一个会话。产品接入应先确定跨聊天数据范围和业务完成回执。升级还需关注语音自动模式的云端外发、apply_patch工具集变化、可选SQLite数据库回退和插件API兼容；这些是采用条件，不构成生产成熟度结论。[本期报告](releases/v0.2.3-alpha.3.md)。
 
 2026-10-19的采用前检查新增三项：Web／Desktop 的已保存凭据优先，Headless 默认仅走环境／`.env`；第三方插件优先按 `engines.dsh` 判断兼容，自定义市场需启用并添加索引；新版 Search／Fetch 需主动选择，启用后搜索默认可附带截断的用户问题，抓取交由远端。SDK resume 和 Minimal 图片／压缩增加接入选择，但不证明外部进程恢复、可靠完成或生产安全。详见[本周相邻版本分析](releases/v0.2.1-rc.2.md)、[凭据优先级](https://github.com/deepseek-ai/deepseek-harness/blob/687f282e8625c6b8d11ff58211a90524be2e4317/packages/credentials/credentials-local/README.zh.md)、[自定义市场](https://github.com/deepseek-ai/deepseek-harness/blob/687f282e8625c6b8d11ff58211a90524be2e4317/packages/boot/plugin-market/README.zh.md)、[Search／Fetch 固定说明](https://github.com/deepseek-ai/deepseek-harness/blob/687f282e8625c6b8d11ff58211a90524be2e4317/packages/web/web-deepseek-api/README.zh.md)。
 

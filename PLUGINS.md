@@ -2,7 +2,7 @@
 
 **先确定工作缺少什么，再选择扩展。** 常用 Web 工作台本身已有文件与终端工具、计划、长目标、压缩、子代理、文件卡片和提醒；不需要把可选插件全部开启才形成可用的任务流程。可选能力更适合按需补齐：找回旧工作、保持终端任务、组织多个助手，或改善输入与阅读体验。[默认会话配置][standard]
 
-下文说明用户能增加什么能力，以及开启后需要接受的条件。插件在[14维评测框架](CAPABILITY-MAP.md)中作为能力实现依据；逐项支持状态与待验证问题只在[文末能力证据索引](CAPABILITY-MAP.md#evidence-index)维护。默认配置、版本比较和发行包证据仍由本页承载，避免重复登记。本轮核查 **2026-11-30（北京时间期次）**，新增 **v0.2.3-alpha.3**，仍为预发布。固定提交为 `841f76d3c51966375ebed9b25512ebce4ac02079`，与直接前版alpha.2比较。逐项变化与限制见[本期报告](releases/v0.2.3-alpha.3.md)；旧记录保留原版本条件，静态证据不作为运行成熟度验证。
+下文说明用户能增加什么能力，以及开启后需要接受的条件。插件在[14维评测框架](CAPABILITY-MAP.md)中作为能力实现依据；逐项支持状态与待验证问题只在[文末能力证据索引](CAPABILITY-MAP.md#evidence-index)维护。默认配置、版本比较和发行包证据仍由本页承载，避免重复登记。本轮核查 **2026-12-07（北京时间期次）**，新增 **v0.2.3-alpha.4**，仍为预发布。固定提交为 `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`，与直接前版alpha.3比较。npm alpha指向此版，latest／next仍为0.2.2-rc.5；渠道名不代表稳定性。逐项变化与限制见[本期报告](releases/v0.2.3-alpha.4.md)；旧记录保留原版本条件，静态证据不作为运行成熟度验证。
 
 ## 想让助手找回之前做过的工作
 
@@ -143,6 +143,22 @@ Timeline启用后可替代Todo并额外生成报告，重开恢复可见投影�
 
 工具注册表替换执行器、document_*工具改名、React 19及UI插槽迁移会影响自定义插件和允许列表。SQLite仍是实验选配，schema升级和recovery默认行为需先审备份回退。IM共享会话、去重及不确定发送边界集中见[本期报告](releases/v0.2.3-alpha.3.md)；没有运行装配或真实平台验证。
 
+## 2026-12-07 · 续跑、环境与机器人管理
+
+本期绑定v0.2.3-alpha.4／`da0d9842537f4ce472691d53ad9467eaa5a0b0a8`，仍是预发布。未取得独立版本依据的插件按主tag与manifest记录。
+
+| 供给与默认 | 本期变化 | 使用边界 |
+|---|---|---|
+| 随附可选、默认关闭 | OPTIONAL由20增至22，新增session-auto-resume和client-ui-environment | 续跑先标记再重启续接；Environment清单与README的GUI卡片说明存在差异，暂按配置启用条件判断 |
+| 官方另装IM组合 | 静态适配器改为IM接入服务、管理页及飞书/Lark／QQ平台注册 | 无机器人不运行适配器；无dispatch不投递Agent；密钥与准入按机器人保存 |
+| 官方另装适配器 | Telegram支持源码及持久存储桥接新增 | 当前IM组合和机器人页面不挂载，还需来源规则；未验证真实平台 |
+| 核心／默认组合 | Session服务拆包；日志字段默认投官方域，其他主机需显式允许 | 自定义装配、日志和遥测设置分别迁移；不是所有上传关闭 |
+| 官方按需与外部平台 | 按需子代理仍2项，业务连接器仍7项 | IM机器人身份与CLI／MCP账号互不替代；未纳入第三方插件研究 |
+
+[供给目录](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/util/official-bundles/src/bundles.ts)、[续跑](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/session-auto-resume/README.zh.md)、[Environment入口](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/client-ui-environment/README.zh.md)、[IM装配](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/im-bundle/cordis.patch.yml)、[Telegram条件](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/im-telegram-store/README.zh.md)。
+
+会话续跑的policy默认resume、unsettledPolicy默认ask，只在bundle启用后适用；它开始新轮次，不延续旧进程。IM每来源分派不能推导每聊天隔离。PTC源码给模型重建提醒，SSH协议1.0与旧协议3不可共用同一显式守护进程路径。详情与待验证事项集中见[本期报告](releases/v0.2.3-alpha.4.md)。
+
 ## 决定开启之前，先看影响范围
 
 插件可以由设置中的插件管理器选择，但供给方式不同：有些随安装提供而默认关闭，有些需另行安装，有些还需外部服务和认证。一次配置变化也可能影响多个会话，而不只改变当前对话。具体开关、安装步骤和可用工具应以实际版本为准；本项目只核对了配置与发行内容。
@@ -191,6 +207,24 @@ Timeline启用后可替代Todo并额外生成报告，重开恢复可见投影�
 更早的会话存储、协议与生命周期变化见 [EVOLUTION](EVOLUTION.md)。
 
 ## 发行包核验与版本纪律
+
+### 2026-12-07 · alpha.4静态发行样本
+
+9个精确npm样本版本均为0.2.3-alpha.4，归档SHA-512匹配registry dist.integrity，包内manifest与固定源码版本一致；4份根YAML逐字节一致。没有执行包代码或安装脚本，不覆盖完整依赖闭包、原生二进制或运行时装配。
+
+| 精确归档 | SHA-256 | 随包YAML对照 |
+|---|---|---|
+| [@deepseek-ai/dsh](https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.3-alpha.4.tgz) | `bc058441e43841d8e1d24623ef25ef3047df46841db515556b918bcf9c622597` | 无根YAML样本 |
+| [@deepseek-ai/dsh-base](https://registry.npmjs.org/@deepseek-ai/dsh-base/-/dsh-base-0.2.3-alpha.4.tgz) | `a56b96a2942e44a807165df00fe16ebd52d1f51e8273c8b1e160f5ec69b80882` | 1份一致 |
+| [@deepseek-ai/dsh-session-auto-resume](https://registry.npmjs.org/@deepseek-ai/dsh-session-auto-resume/-/dsh-session-auto-resume-0.2.3-alpha.4.tgz) | `bcbbdee4ee255868a3aa6d80f1e250cbc26006e2c86634e476d7482a3224081b` | 1份一致 |
+| [@deepseek-ai/dsh-client-ui-environment](https://registry.npmjs.org/@deepseek-ai/dsh-client-ui-environment/-/dsh-client-ui-environment-0.2.3-alpha.4.tgz) | `cda2db4468efe178fa4d73ae6225f4d7b0caf81cedaad059e2a77754b1c07c4c` | 1份一致 |
+| [@deepseek-ai/dsh-im-bundle](https://registry.npmjs.org/@deepseek-ai/dsh-im-bundle/-/dsh-im-bundle-0.2.3-alpha.4.tgz) | `6f7dd64f740c30f34b38badad6c06db7d46523fbf6c4eb392d85c65d1592f670` | 1份一致 |
+| [@deepseek-ai/dsh-im-connector](https://registry.npmjs.org/@deepseek-ai/dsh-im-connector/-/dsh-im-connector-0.2.3-alpha.4.tgz) | `cb5812926482b7b476166ef04b3d7c384e0bdb581633479c0a671746f5116c36` | 无根YAML样本 |
+| [@deepseek-ai/dsh-tool-environment](https://registry.npmjs.org/@deepseek-ai/dsh-tool-environment/-/dsh-tool-environment-0.2.3-alpha.4.tgz) | `b963915249f729e55ad0cb87ef6e7deed65b022be2bd6038f112e05ef6e809e3` | 无根YAML样本 |
+| [@deepseek-ai/dsh-ptc-runtime-node](https://registry.npmjs.org/@deepseek-ai/dsh-ptc-runtime-node/-/dsh-ptc-runtime-node-0.2.3-alpha.4.tgz) | `63084b3edba2c19cbeb737e3eed270a16ac2c45ac4b94e7c2610f8991e4c55a0` | 无根YAML样本 |
+| [@deepseek-ai/dsh-session-log-deepseek](https://registry.npmjs.org/@deepseek-ai/dsh-session-log-deepseek/-/dsh-session-log-deepseek-0.2.3-alpha.4.tgz) | `41c7b11224a4c770c76496afede64db2d19c333f7bd0fabf377df6d5bf5bbc68` | 无根YAML样本 |
+
+
 
 ### 2026-11-30 · alpha.3静态发行样本
 
