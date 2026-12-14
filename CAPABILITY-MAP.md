@@ -4,7 +4,7 @@
 
 维度名称及00–13顺序采用 [LLM 101《Agent 产品设计总表》](https://llm101.ai/agent-product-101-product-design-checklist/) 的框架。下列定义、基本要求、成熟表现和 dsh 分析为本项目原创阐释；不复制文章的完整检查题或评分法。框架用于提出问题，dsh 事实仅依据本项目已核对的官方资料、固定源码与发行物。
 
-本轮核查 **2026-12-07（北京时间期次）**，新增 **v0.2.3-alpha.4**，仍为预发布。固定提交为 `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`，与直接前版alpha.3比较。npm alpha指向此版，latest／next仍为0.2.2-rc.5；渠道名不代表稳定性。逐项变化与限制见[本期报告](releases/v0.2.3-alpha.4.md)；旧记录保留原版本条件，静态证据不作为运行成熟度验证。
+本轮核查 **2026-12-14（北京时间期次）**，新增 **v0.3.0-alpha.1／rc.1** 两个预发布，按alpha.4→alpha.1→rc.1逐段比较。最新固定提交为 `bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`；npm alpha／next／latest分别为0.3.0-alpha.1／0.3.0-rc.1／0.2.2-rc.5，渠道不代表稳定性。迁移与验证范围见[本期报告](releases/v0.3.0-rc.1.md)。历史条件保留，静态证据不作为运行成熟度验证。
 
 ## 评测维度总览
 
@@ -94,6 +94,8 @@ Web 支持从工作区会话输入任务和附件；它提供材料进入工作�
 
 **2026-12-07版本补充（0.2.3-alpha.4）：**IM转为机器人页面管理飞书/Lark、QQ，凭据和来源规则分开保存；无dispatch只存消息不触发Agent。每来源分派仍可共享多个聊天。Telegram已发布适配器但不在当前组合／管理平台内。[IM组合](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/im-bundle/README.zh.md)、[IM规则契约](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/im/README.zh.md)。支持条件限于固定版本；证据为文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
 
+**2026-12-14增量（0.3.0-alpha.1／rc.1）：**Web／Desktop默认提供DeepSeek历史导入，新增账号导出路径，仍限定owner且为一次性导入。IM只改善飞书/Lark、QQ连接失活检测，来源规则与跨聊天分派边界不因重连改变。判断重点是导入结果与实时任务入口分别验收。[导入条件](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/packages/account/deepseek-chat-import/README.zh.md)。 支持条件如上，新增证据为静态文档／定向源码，成熟度待运行验证。
+
 ### 版本与插件证据
 
 主记录为[CAP-IN-01](#cap-in-01)至[CAP-IN-04](#cap-in-04)，依据[Web 组合][web]、[SDK 契约][sdk]及[事件入口][webhook]。上传插件及不同程序入口的历史与加载条件保留在[插件指南](PLUGINS.md)。本轮没有新的输入格式、聊天连接器或事件重试实测。
@@ -130,6 +132,8 @@ Web 可通过 `/plan` 进入计划模式，执行中可继续输入和请求取�
 **2026-11-30版本补充（0.2.3-alpha.3）：**IM命令作用于托管会话，默认共享历史使干预可能影响其他准入聊天；默认steer在后续步骤注入而非中断当前工具。Timeline等待确认的展示改善也不构成即时停止保证。[IM宿主契约](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/experimental/im/README.zh.md)。支持条件按固定版本判断；证据为静态文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
 
 **2026-12-07版本补充（0.2.3-alpha.4）：**启用续跑后，停止Host可能在下次启动触发新轮次；要每次决定需用ask。用户已取消或已经继续的会话不按同一路径重发；续跑不恢复原工具。[续跑契约](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/session-auto-resume/README.zh.md)。支持条件限于固定版本；证据为文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
+
+**2026-12-14增量（0.3.0-alpha.1／rc.1）：**sdk-preset显式复用Web预设；恢复优先使用日志所记组合，部分热重载仍会终止既有Agent。PTC取消传播修复不构成已发生外部效果回滚。控制可达、配置更新和执行结果分别验证。[SDK预设](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/packages/bundle/sdk-preset/README.zh.md)。 支持条件如上，新增证据为静态文档／定向源码，成熟度待运行验证。
 
 ### 版本与插件证据
 
@@ -172,6 +176,8 @@ dsh 的工具权限请求可在支持交互的入口中呈现给操作者，计�
 
 **2026-12-07版本补充（0.2.3-alpha.4）：**续跑稳定期默认自动，早退默认询问，只有获授权者可操作恢复卡片。显式决定应覆盖外部动作是否已完成，而非把新轮次启动视作验收。IM审批仍由profile界面处理。[续跑契约](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/session-auto-resume/README.zh.md)、[IM组合](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/im-bundle/README.zh.md)。支持条件限于固定版本；证据为文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
 
+**2026-12-14增量（0.3.0-alpha.1／rc.1）：**rc.1移除另装实验Rewind的撤回控件及Remote，已生成会话仍可读。用户接管终端后可交还Agent属于alpha.1发行说明层面的改善，未实测；不要把界面撤回与业务撤销混同。[Rewind退出边界](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/docs/upgrade-guide/v0.3.0-alpha.1/client-ui-rewind-removed/guide.zh.md)。 支持条件如上，新增证据为静态文档／定向源码，成熟度待运行验证。
+
 ### 版本与插件证据
 
 主记录为[人工批准 CAP-CTL-03](#cap-ctl-03)，依据[权限预设][permission]、[基础配置][base]及[精简程序入口][sdk-minimal]。交叉引用[续行 CAP-RUN-01](#cap-run-01)、[组织身份 CAP-SEC-03](#cap-sec-03)；自动评审的默认关闭和限制见[官方说明][auto-review]与[插件指南](PLUGINS.md#review)。
@@ -211,6 +217,8 @@ dsh 的工具权限请求可在支持交互的入口中呈现给操作者，计�
 **2026-11-30版本补充（0.2.3-alpha.3）：**IM聊天准入、会话写权限、宿主可读范围和出站发布是不同边界，共享会话不是租户隔离。链接工作树Git策略只在满足平台和目录条件时增加写范围；alpha.3的applyPatch跟随edit，但文件观察防护仍关闭。[IM宿主契约](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/experimental/im/README.zh.md)、[工作树条件](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/experimental/sandbox-policy-git/README.zh.md)、[编辑默认迁移](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/docs/upgrade-guide/v0.2.3-alpha.2/apply-patch-default-on/guide.zh.md)。支持条件按固定版本判断；证据为静态文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
 
 **2026-12-07版本补充（0.2.3-alpha.4）：**日志字段仍默认启用，但非官方模型主机需明确允许；其他请求元数据及遥测独立。远程工具写围栏与Shell沙箱依赖分别判断，工具环境插件自身不发起审批。[日志目标条件](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session/session-log-deepseek/README.zh.md)、[工具环境](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/tool-environment/README.zh.md)。支持条件限于固定版本；证据为文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
+
+**2026-12-14增量（0.3.0-alpha.1／rc.1）：**SDK恢复时可选权限覆盖并持久化是既有契约复核，省略保留历史权限；PTC新增disableNodeApi默认关闭，只缩小API面，不能替代系统沙箱或组织授权。[SDK恢复契约](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/sdk/client/README.zh.md)、[PTC限制](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/packages/ptc-runtime/ptc-runtime-node/README.zh.md)。 支持条件如上，新增证据为静态文档／定向源码，成熟度待运行验证。
 
 ### 版本与插件证据
 
@@ -253,6 +261,8 @@ dsh 会话支持读取和切换工作目录，但不会改变已有终端进程�
 
 **2026-12-07版本补充（0.2.3-alpha.4）：**远端工具位置与本地文件树、终端、diff分离，结果路径不标主机；卸载环境插件或旧组合恢复可能回到本机。Session服务拆分的官方契约称持久格式不变，但自定义装配须迁移。[工具环境](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/tool-environment/README.zh.md)、[Session服务迁移](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/upgrade-guide/v0.2.3-alpha.3/session-store-package/guide.zh.md)。支持条件限于固定版本；证据为文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
 
+**2026-12-14增量（0.3.0-alpha.1／rc.1）：**执行环境更名exec-host，旧包／配置／日志字段需迁移，远端未指定Node时改用受管理运行时。实际主机、工作目录、文件边界和本地界面仍需分开核验，未连接SSH。[执行主机迁移](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-rename/guide.zh.md)、[Node准备](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-node-runtime/guide.zh.md)。 支持条件如上，新增证据为静态文档／定向源码，成熟度待运行验证。
+
 ### 版本与插件证据
 
 主记录为[目录 CAP-FILE-01](#cap-file-01)、[卡片 CAP-FILE-02](#cap-file-02)、[下载 CAP-FILE-03](#cap-file-03)、[副本 CAP-FILE-06](#cap-file-06)、[搜索 CAP-CTX-02](#cap-ctx-02)和[外部记忆 CAP-CTX-03](#cap-ctx-03)。依据[交付设计][present-decision]和[已读未运行的测试][present-test]；alpha.2 目录工具及插件加载证据见[本次版本分析](releases/v0.2.1-alpha.2.md)。日志 ZIP 属于记录导出，在10可观测性维护[CAP-FILE-04](#cap-file-04)。
@@ -293,6 +303,8 @@ dsh 会话支持读取和切换工作目录，但不会改变已有终端进程�
 **2026-11-30版本补充（0.2.3-alpha.3）：**IM的持久接收和按聊天重派改善输入续接，仍非业务任务恢复；流式输出不跨重启续传。Schedule可向现有活动任务提交观测，忙时拒绝不排队，高频来源可能推迟定时投递。[IM宿主契约](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/experimental/im/README.zh.md)、[观测投递契约](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/schedule/schedule/README.zh.md)。支持条件按固定版本判断；证据为静态文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
 
 **2026-12-07版本补充（0.2.3-alpha.4）：**默认关闭的会话续跑将中断标记转为重新加载和followup请求，未完成工具先记错误；未写标记可能漏续，失败不自动重试。PTC空环境提醒要求模型重建，不能据此称进程或内存恢复。[续跑契约](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/session-auto-resume/README.zh.md)、[PTC重置提醒](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tool-registry-ptc/src/ptc.ts)。支持条件限于固定版本；证据为文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
+
+**2026-12-14增量（0.3.0-alpha.1／rc.1）：**SDK恢复重新打开持久日志并修复中断轮次，不发送新输入，也不恢复外部进程；此契约在alpha.4已有，不能计为本期新增。Rewind退出保留历史可读，不增加长期工作副作用对账保证。[SDK恢复边界](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/sdk/client/README.zh.md)。 支持条件如上，新增证据为静态文档／定向源码，成熟度待运行验证。
 
 ### 版本与插件证据
 
@@ -335,6 +347,8 @@ dsh 会话支持读取和切换工作目录，但不会改变已有终端进程�
 **2026-11-30版本补充（0.2.3-alpha.3）：**发送结果区分confirmed／failed／uncertain／partial，未知结果需核对再决定后续操作；默认output:none意味着普通回复不会自动发布。语音auto有凭据时优先云端，用户需知悉数据流变化。[IM宿主契约](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/experimental/im/README.zh.md)、[语音默认迁移](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/docs/upgrade-guide/v0.2.3-alpha.2/voice-input-cloud-default/guide.zh.md)。支持条件按固定版本判断；证据为静态文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
 
 **2026-12-07版本补充（0.2.3-alpha.4）：**恢复报告区分续接失败与继续消息未确认持久化；后者可能已运行。按机器人区分身份改善可解释性，但同来源跨聊天可见性、远端主机标识和未知副作用仍需用户可理解的提示。[续跑契约](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/session-auto-resume/README.zh.md)、[IM规则契约](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/im/README.zh.md)、[工具环境](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/tool-environment/README.zh.md)。支持条件限于固定版本；证据为文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
+
+**2026-12-14增量（0.3.0-alpha.1／rc.1）：**默认导入和账号导出提高可发现性，同时要求说明一次性、重复与取消边界；实验Rewind退出须向依赖方明确旧记录可读与操作入口移除的区别。版本名进入0.3.0或next渠道不提高安全／稳定性评级。[默认导入迁移](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/deepseek-chat-import-bundle-retired/guide.zh.md)。 支持条件如上，新增证据为静态文档／定向源码，成熟度待运行验证。
 
 ### 版本与插件证据
 
@@ -442,6 +456,8 @@ Session 事件、Trajectory 和用量统计提供执行回看基础，深层诊�
 
 **2026-12-07版本补充（0.2.3-alpha.4）：**续跑报告可保留跨重启状态，但“已继续”不代表flush确认或任务完成；Session Log目标资格收窄与独立OpenTelemetry上报需分别记录。[续跑契约](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/session-auto-resume/README.zh.md)、[日志目标条件](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session/session-log-deepseek/README.zh.md)。支持条件限于固定版本；证据为文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
 
+**2026-12-14增量（0.3.0-alpha.1／rc.1）：**状态归SessionData，投影保留视图；批量日志通知以末尾watermark的一帧表达，帧数不能等同事件数。第三方dsh-context兼容记录不视为官方可观测能力或本项目运行验证。[状态迁移](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/session-state-map/guide.zh.md)、[投影通知](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/session-projection-publication/guide.zh.md)。 支持条件如上，新增证据为静态文档／定向源码，成熟度待运行验证。
+
 ### 版本与插件证据
 
 主记录为[执行观察 CAP-OBS-01](#cap-obs-01)和[日志导出 CAP-FILE-04](#cap-file-04)。依据[生命周期][lifecycle]、[统计][stats]、[导出实现][zip]与[交付测试][present-test]。当前状态显示变化见[版本分析](releases/v0.2.1-alpha.2.md)，外发通道条件保留在[F-01](FINDINGS.md#f-01--默认-session-log-外发需要独立治理)和[插件指南](PLUGINS.md#data-channels)。
@@ -484,6 +500,8 @@ dsh 的持久会话与修复处理区分未启动和结果未知，帮助续接�
 **2026-11-30版本补充（0.2.3-alpha.3）：**持久化ACK、稳定幂等标识和会话日志核对只支持分阶段可靠性判断，不证明端到端恰好一次。单进程存储、有限保留、不确定发送与SQLite回退都需故障验证。[IM宿主契约](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/experimental/im/README.zh.md)、[SQLite迁移](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/docs/upgrade-guide/v0.2.3-alpha.2/sqlite-event-rows/guide.zh.md)。支持条件按固定版本判断；证据为静态文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
 
 **2026-12-07版本补充（0.2.3-alpha.4）：**续跑和IM持久投递只是分阶段恢复机制，均不保证外部动作恰好一次。PTC由状态丢失事件触发重建提醒，SSH新旧协议共路径拒绝，仍需故障与回退验证。[续跑契约](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/session-auto-resume/README.zh.md)、[PTC重置提醒](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tool-registry-ptc/src/ptc.ts)、[协议迁移](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/upgrade-guide/v0.2.3-alpha.3/environment-protocol-1/guide.zh.md)。支持条件限于固定版本；证据为文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
+
+**2026-12-14增量（0.3.0-alpha.1／rc.1）：**IM增加半开／未确认心跳重连，仍不保证完整历史补齐或端到端恰好一次。SessionData绑定的服务卸载后不能由新服务自动接管，需重新打开；热重载与恢复失败路径须单独验证。[飞书存活检测](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/vendor/im/adapter-lark/src/ws.ts)、[服务生命周期](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/session-data-service-binding/guide.zh.md)。 支持条件如上，新增证据为静态文档／定向源码，成熟度待运行验证。
 
 ### 版本与插件证据
 
@@ -537,6 +555,8 @@ dsh 可通过插件组合执行循环、模型、工具、持久化和界面，�
 **2026-11-30版本补充（0.2.3-alpha.3）：**普通SDK增检查和MCP装配，sdk-minimal不变；工具根注册表、React 19及document_*要求集成迁移。实验执行环境使用其自身权限，不自动继承Session沙箱。供给清单20个随附关闭、2个按需子代理、7个单独安装连接器；IM另行安装。[SDK配置](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/bundle/sdk-app/cordis.patch.yml)、[注册表迁移](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/docs/upgrade-guide/v0.2.3-alpha.2/tool-registry-roots/guide.zh.md)、[供给清单](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/util/official-bundles/src/bundles.ts)。支持条件按固定版本判断；证据为静态文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
 
 **2026-12-07版本补充（0.2.3-alpha.4）：**随附关闭清单22项，另装IM引入按机器人动态适配器；SessionStore／SessionData、Cordis事件错误和环境协议影响插件兼容。Environment清单与README入口说明不同，GUI卡片可用性待验证。[Session服务迁移](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/upgrade-guide/v0.2.3-alpha.3/session-store-package/guide.zh.md)、[供给目录](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/util/official-bundles/src/bundles.ts)。支持条件限于固定版本；证据为文档／配置及定向源码，运行成熟度待评，结论保持验证／观察。
+
+**2026-12-14增量（0.3.0-alpha.1／rc.1）：**自定义集成迁移到ctx.agents及AgentHandle所有权；旧声明式agents配置被拒绝，但ctx.agentLoop.create仍保留。随附可选清单21项，IM和Rewind的另装角色分别判断；rc.1删除Rewind，SDK预设须显式选用。[Agent创建迁移](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/agent-creation-registry/guide.zh.md)、[官方供给](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/util/official-bundles/src/bundles.ts)。 支持条件如上，新增证据为静态文档／定向源码，成熟度待运行验证。
 
 ### 版本与插件证据
 
@@ -629,6 +649,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 
 <a id="cap-in-02"></a>
 
+
+**更新：2026-12-14，0.3.0-alpha.1／rc.1。**Web／Desktop默认提供DeepSeek历史导入，新增账号导出路径，仍限定owner且为一次性导入。[固定导入契约](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/packages/account/deepseek-chat-import/README.zh.md)。 支持分类及唯一主归属保留；本期不增加运行成熟度结论。[本期报告](releases/v0.3.0-rc.1.md)。
+
 ### CAP-IN-02 · 程序调用与事件订阅
 
 主归属：[01 任务入口](#dimension-01)。支持状态：**支持**；证据：**已读源码**；实现归属：默认插件。
@@ -649,6 +672,9 @@ Goal 支持在同一会话持续推进，恢复或分叉后不会自动重新启
 
 <a id="cap-in-03"></a>
 
+
+**更新：2026-12-14，0.3.0-alpha.1／rc.1。**自定义集成迁移到ctx.agents及AgentHandle所有权；旧声明式agents配置被拒绝，但ctx.agentLoop.create仍保留。[SDK预设条件](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/packages/bundle/sdk-preset/README.zh.md)。 支持分类及唯一主归属保留；本期不增加运行成熟度结论。[本期报告](releases/v0.3.0-rc.1.md)。
+
 ### CAP-IN-03 · 官方 IM 会话与附件入口
 
 主归属：[01 任务入口](#dimension-01)。支持状态：**部分**；证据：**已读源码**；实现归属：官方可选／外部平台；运行成熟度：**待评**。
@@ -661,6 +687,9 @@ alpha.3历史版本新增另行安装的实验IM组合，使用静态适配器�
 
 
 <a id="cap-in-04"></a>
+
+
+**更新：2026-12-14，0.3.0-alpha.1／rc.1。**IM增加半开／未确认心跳重连，仍不保证完整历史补齐或端到端恰好一次。[IM组合](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/experimental/im-bundle/cordis.patch.yml)。 支持分类及唯一主归属保留；本期不增加运行成熟度结论。[本期报告](releases/v0.3.0-rc.1.md)。
 
 ### CAP-IN-04 · 外部事件触发 Agent 工作
 
@@ -710,6 +739,9 @@ alpha.3历史版本新增另行安装的实验IM组合，使用静态适配器�
 
 <a id="cap-ctl-03"></a>
 
+
+**更新：2026-12-14，0.3.0-alpha.1／rc.1。**rc.1移除另装实验Rewind的撤回控件及Remote，已生成会话仍可读。用户接管终端后可交还Agent属于alpha.1发行说明层面的改善，未实测；不要把界面撤回与业务撤销混同。[Rewind退出边界](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/docs/upgrade-guide/v0.3.0-alpha.1/client-ui-rewind-removed/guide.zh.md)。 支持分类及唯一主归属保留；本期不增加运行成熟度结论。[本期报告](releases/v0.3.0-rc.1.md)。
+
 ### CAP-CTL-03 · 工具权限请求与人工批准
 
 主归属：[03 人类节点](#dimension-03)。支持状态：**部分**；证据：**已读源码**；实现归属：默认插件。
@@ -751,6 +783,9 @@ alpha.3历史版本新增另行安装的实验IM组合，使用静态适配器�
 
 
 <a id="cap-sec-02"></a>
+
+
+**更新：2026-12-14，0.3.0-alpha.1／rc.1。**SDK恢复时可选权限覆盖并持久化是既有契约复核，省略保留历史权限；PTC新增disableNodeApi默认关闭，只缩小API面，不能替代系统沙箱或组织授权。[SDK恢复契约](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/sdk/client/README.zh.md)、[PTC限制](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/packages/ptc-runtime/ptc-runtime-node/README.zh.md)。 支持分类及唯一主归属保留；本期不增加运行成熟度结论。[本期报告](releases/v0.3.0-rc.1.md)。
 
 ### CAP-SEC-02 · 隔离模型与工具可用的凭据
 
@@ -805,6 +840,9 @@ alpha.3历史版本新增另行安装的实验IM组合，使用静态适配器�
 
 
 <a id="cap-file-02"></a>
+
+
+**更新：2026-12-14，0.3.0-alpha.1／rc.1。**执行环境更名exec-host，旧包／配置／日志字段需迁移，远端未指定Node时改用受管理运行时。实际主机、工作目录、文件边界和本地界面仍需分开核验，未连接SSH。[执行主机迁移](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-rename/guide.zh.md)、[Node准备](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-node-runtime/guide.zh.md)。 支持分类及唯一主归属保留；本期不增加运行成熟度结论。[本期报告](releases/v0.3.0-rc.1.md)。
 
 ### CAP-FILE-02 · 声明文件并展示交付卡片
 
@@ -950,6 +988,9 @@ alpha.3历史版本新增另行安装的实验IM组合，使用静态适配器�
 
 <a id="cap-run-04"></a>
 
+
+**更新：2026-12-14，0.3.0-alpha.1／rc.1。**SDK恢复重新打开持久日志并修复中断轮次，不发送新输入，也不恢复外部进程；此契约在alpha.4已有，不能计为本期新增。Rewind退出保留历史可读，不增加长期工作副作用对账保证。[SDK恢复边界](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/sdk/client/README.zh.md)。 支持分类及唯一主归属保留；本期不增加运行成熟度结论。[本期报告](releases/v0.3.0-rc.1.md)。
+
 ### CAP-RUN-04 · 等待子树完成并形成业务回执
 
 主归属：[06 长任务](#dimension-06)。支持状态：**部分**；证据：**已读源码**；实现归属：核心／默认插件。
@@ -1031,6 +1072,9 @@ alpha.3历史版本新增另行安装的实验IM组合，使用静态适配器�
 
 
 <a id="cap-ext-02"></a>
+
+
+**更新：2026-12-14，0.3.0-alpha.1／rc.1。**自定义集成迁移到ctx.agents及AgentHandle所有权；旧声明式agents配置被拒绝，但ctx.agentLoop.create仍保留。随附可选清单21项，IM和Rewind的另装角色分别判断；rc.1删除Rewind，SDK预设须显式选用。[Agent创建迁移](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/agent-creation-registry/guide.zh.md)、[官方供给](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/util/official-bundles/src/bundles.ts)。 支持分类及唯一主归属保留；本期不增加运行成熟度结论。[本期报告](releases/v0.3.0-rc.1.md)。
 
 ### CAP-EXT-02 · 复用外部 command hooks
 
@@ -1115,6 +1159,9 @@ alpha.3历史版本新增另行安装的实验IM组合，使用静态适配器�
 
 <a id="cap-obs-02"></a>
 
+
+**更新：2026-12-14，0.3.0-alpha.1／rc.1。**状态归SessionData，投影保留视图；批量日志通知以末尾watermark的一帧表达，帧数不能等同事件数。第三方dsh-context兼容记录不视为官方可观测能力或本项目运行验证。[状态迁移](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/session-state-map/guide.zh.md)、[投影通知](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/session-projection-publication/guide.zh.md)。 支持分类及唯一主归属保留；本期不增加运行成熟度结论。[本期报告](releases/v0.3.0-rc.1.md)。
+
 ### CAP-OBS-02 · 借助上游测试核对能力契约
 
 主归属：[09 评估](#dimension-09)。支持状态：**支持**；证据：**已有上游测试但未运行**；实现归属：核心（上游测试资产）。
@@ -1178,6 +1225,9 @@ alpha.3历史版本新增另行安装的实验IM组合，使用静态适配器�
 
 
 <a id="cap-dep-02"></a>
+
+
+**更新：2026-12-14，0.3.0-alpha.1／rc.1。**执行环境更名exec-host，旧包／配置／日志字段需迁移，远端未指定Node时改用受管理运行时。实际主机、工作目录、文件边界和本地界面仍需分开核验，未连接SSH。[执行主机迁移](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-rename/guide.zh.md)、[Node准备](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-node-runtime/guide.zh.md)。 支持分类及唯一主归属保留；本期不增加运行成熟度结论。[本期报告](releases/v0.3.0-rc.1.md)。
 
 ### CAP-DEP-02 · 企业 Agent 发布与治理生命周期
 

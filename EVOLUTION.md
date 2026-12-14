@@ -1,8 +1,14 @@
 # DeepSeek Harness 发布演进
 
-截至 **2026-12-07（北京时间期次）**，完整Releases第1页45条、第2页为空，全部为预发布。最新 **v0.2.3-alpha.4（2026-12-05 UTC）**，本期仅新增此版。最早仍为v0.1.0-rc.7。[完整API](https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=100&page=1)。
+截至 **2026-12-14（北京时间期次）**，完整Releases第1页47条、第2页为空，全部为预发布。本期新增 **v0.3.0-alpha.1（12月11日UTC）／rc.1（12月12日UTC）**，最新rc.1；最早仍为v0.1.0-rc.7。[完整API](https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=100&page=1)。
 
 研究为官方 release、历史 tag 对应源码及文档的静态分析，没有安装、运行、模型调用或安全实测。**官方说明**不等于复现，**源码核实**只确认实现与配置，企业影响均为**推断**；缺少证据的能力保留为**未知**。当前使用姿态仍以借鉴、验证、观察为主。[当前基线](OVERVIEW.md)、[关键发现](FINDINGS.md)、[检查规则](TRACKING.md)
+
+## 2026-12-14 · 默认导入、SDK预设与实验退出
+
+alpha.4→0.3.0-alpha.1把DeepSeek导入从随附关闭bundle转到Web默认行；新增sdk-preset，Agent创建转向ctx.agents，SessionData接管状态，Environment改名exec-host并改变SSH运行时准备。飞书/Lark与QQ改善连接失活后的重连。恢复外部进程、业务对账和跨事项隔离没有由此获得保证。
+
+alpha.1→rc.1明确移除另装实验Rewind及Remote，保留已生成会话可读；其余界面和Computer Use变动分别待运行验证。rc.1正文是自0.2.2-rc.5以来的累计说明，不把累计功能重新登记为首次新增。npm next升至rc.1、alpha为alpha.1、latest仍rc.5；旧alpha.4正文修订但commit未动。详见[本期报告](releases/v0.3.0-rc.1.md)。
 
 ## 2026-12-07 · 中断续接与机器人分派
 

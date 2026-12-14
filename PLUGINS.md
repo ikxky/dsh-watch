@@ -2,7 +2,7 @@
 
 **先确定工作缺少什么，再选择扩展。** 常用 Web 工作台本身已有文件与终端工具、计划、长目标、压缩、子代理、文件卡片和提醒；不需要把可选插件全部开启才形成可用的任务流程。可选能力更适合按需补齐：找回旧工作、保持终端任务、组织多个助手，或改善输入与阅读体验。[默认会话配置][standard]
 
-下文说明用户能增加什么能力，以及开启后需要接受的条件。插件在[14维评测框架](CAPABILITY-MAP.md)中作为能力实现依据；逐项支持状态与待验证问题只在[文末能力证据索引](CAPABILITY-MAP.md#evidence-index)维护。默认配置、版本比较和发行包证据仍由本页承载，避免重复登记。本轮核查 **2026-12-07（北京时间期次）**，新增 **v0.2.3-alpha.4**，仍为预发布。固定提交为 `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`，与直接前版alpha.3比较。npm alpha指向此版，latest／next仍为0.2.2-rc.5；渠道名不代表稳定性。逐项变化与限制见[本期报告](releases/v0.2.3-alpha.4.md)；旧记录保留原版本条件，静态证据不作为运行成熟度验证。
+下文说明用户能增加什么能力，以及开启后需要接受的条件。插件在[14维评测框架](CAPABILITY-MAP.md)中作为能力实现依据；逐项支持状态与待验证问题只在[文末能力证据索引](CAPABILITY-MAP.md#evidence-index)维护。默认配置、版本比较和发行包证据仍由本页承载，避免重复登记。本轮核查 **2026-12-14（北京时间期次）**，新增 **v0.3.0-alpha.1／rc.1** 两个预发布，按alpha.4→alpha.1→rc.1逐段比较。最新固定提交为 `bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`；npm alpha／next／latest分别为0.3.0-alpha.1／0.3.0-rc.1／0.2.2-rc.5，渠道不代表稳定性。迁移与验证范围见[本期报告](releases/v0.3.0-rc.1.md)。历史条件保留，静态证据不作为运行成熟度验证。
 
 ## 想让助手找回之前做过的工作
 
@@ -159,6 +159,20 @@ Timeline启用后可替代Todo并额外生成报告，重开恢复可见投影�
 
 会话续跑的policy默认resume、unsettledPolicy默认ask，只在bundle启用后适用；它开始新轮次，不延续旧进程。IM每来源分派不能推导每聊天隔离。PTC源码给模型重建提醒，SSH协议1.0与旧协议3不可共用同一显式守护进程路径。详情与待验证事项集中见[本期报告](releases/v0.2.3-alpha.4.md)。
 
+## 2026-12-14 · 默认导入、SDK预设与Rewind退出
+
+| 组成 | 版本变化与默认状态 | 条件与边界 |
+|---|---|---|
+| DeepSeek会话导入 | alpha.1起移出随附可选清单，Web／Desktop默认挂载插件 | owner操作；设置入口、账号导出／ZIP上传，一次性且取消保留已写内容；非Web需配置 |
+| sdk-preset | 新随发行profile，显式选择base＋sdk-app＋sdk-preset | 五个同源预设与热重载；每进程一个默认预设，原sdk／sdk-minimal不自动替换 |
+| 随附可选 | alpha.4的22项变为alpha.1／rc.1的21项 | 导入不再是bundle；Environment改名client-ui-exec-host，仍需启用 |
+| 官方另装 | 按需子代理仍2项、业务连接器仍7项；IM另装 | IM配置的平台注册仍为飞书/Lark与QQ；Telegram不因累计说明而成为默认接入 |
+| Rewind | alpha.1另装实验bundle；rc.1删除包、服务与Remote | 不是随附清单减一；依赖者清理引用，旧rewind-origin会话可读，未引用者不受影响 |
+| PTC运行时 | disableNodeApi默认false；自定义bootstrap需协议6 | API面收敛不替代沙箱，per-call不支持该开关 |
+| 第三方dsh-context | v0.94.1维护者记录rc.1文件打开接口兼容 | 不属于官方包，不声称默认启用或本项目Web验收；不追踪其全部功能 |
+
+主证据：[供给目录](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/packages/util/official-bundles/src/bundles.ts)、[导入默认迁移](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/upgrade-guide/v0.2.3-alpha.4/deepseek-chat-import-bundle-retired/guide.zh.md)、[SDK预设](https://github.com/deepseek-ai/deepseek-harness/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/packages/bundle/sdk-preset/README.zh.md)、[Rewind移除](https://github.com/deepseek-ai/deepseek-harness/blob/bb6cdc38265d7e445b9ae6e18ff025cc918a9b87/docs/upgrade-guide/v0.3.0-alpha.1/client-ui-rewind-removed/guide.zh.md)、[第三方兼容记录](https://github.com/bowenliang123/dsh-context/releases/tag/v0.94.1)。Agent／SessionData、exec-host和PTC迁移及适用条件见[本期报告](releases/v0.3.0-rc.1.md)。没有独立版本的官方插件按对应主tag／commit登记，不把第三方推荐关系写成官方归属。
+
 ## 决定开启之前，先看影响范围
 
 插件可以由设置中的插件管理器选择，但供给方式不同：有些随安装提供而默认关闭，有些需另行安装，有些还需外部服务和认证。一次配置变化也可能影响多个会话，而不只改变当前对话。具体开关、安装步骤和可用工具应以实际版本为准；本项目只核对了配置与发行内容。
@@ -207,6 +221,31 @@ Timeline启用后可替代Todo并额外生成报告，重开恢复可见投影�
 更早的会话存储、协议与生命周期变化见 [EVOLUTION](EVOLUTION.md)。
 
 ## 发行包核验与版本纪律
+
+### 2026-12-14 · 0.3.0-alpha.1／rc.1静态发行样本
+
+读取官方registry精确版本并只在内存中解析tarball：16个样本的SHA-512均匹配dist.integrity，包内manifest版本均一致；base、web-app、im-bundle两版共6份根cordis.patch.yml与固定源码逐字一致。没有执行脚本、安装依赖或调用包入口。包名按源码manifest确认；不存在的dsh-sdk查询返回404，实际SDK客户端样本为dsh-sdk-client。
+
+| 官方包（@deepseek-ai/） | 精确版本 | tarball SHA-256 |
+|---|---|---|
+| [dsh](https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-alpha.1.tgz) | 0.3.0-alpha.1 | `7f46c8e27cb8e0f727842e88f6414448e25fc4f852c311d768d6a5dd250f7349` |
+| [dsh-base](https://registry.npmjs.org/@deepseek-ai/dsh-base/-/dsh-base-0.3.0-alpha.1.tgz) | 0.3.0-alpha.1 | `4addc72635ffb5a374d46098ef255e91651dac1fff2e9f0c6b2ebf8cb2949549` |
+| [dsh-agent-loop](https://registry.npmjs.org/@deepseek-ai/dsh-agent-loop/-/dsh-agent-loop-0.3.0-alpha.1.tgz) | 0.3.0-alpha.1 | `7f992f5b5b4a0a4c6bec49fb41b70977b75f820f234da44fc844918729a028f9` |
+| [dsh-session-data](https://registry.npmjs.org/@deepseek-ai/dsh-session-data/-/dsh-session-data-0.3.0-alpha.1.tgz) | 0.3.0-alpha.1 | `385cd35f848dfca4f5dffc81cd9ce4636c7195ce9eb34b05b16198fa41d6599c` |
+| [dsh-im-bundle](https://registry.npmjs.org/@deepseek-ai/dsh-im-bundle/-/dsh-im-bundle-0.3.0-alpha.1.tgz) | 0.3.0-alpha.1 | `9e5255a4c0d284d9fc520fd979ae177b207e4ea9b470b15f3a612a4f87c593bf` |
+| [dsh-ptc-runtime-node](https://registry.npmjs.org/@deepseek-ai/dsh-ptc-runtime-node/-/dsh-ptc-runtime-node-0.3.0-alpha.1.tgz) | 0.3.0-alpha.1 | `7cc7649f0947eab1826da7371eda54572f439fb403442f5f9062db683ac2fb91` |
+| [dsh](https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.1.tgz) | 0.3.0-rc.1 | `e1b856b5a025603c7e17a675cff8e20c1192b8b05c1f58870a9282cf8ac9ee3f` |
+| [dsh-base](https://registry.npmjs.org/@deepseek-ai/dsh-base/-/dsh-base-0.3.0-rc.1.tgz) | 0.3.0-rc.1 | `da4ca80e15581c356292260274743dc7b18a761ef56bfe4dec91d107b72af7a0` |
+| [dsh-agent-loop](https://registry.npmjs.org/@deepseek-ai/dsh-agent-loop/-/dsh-agent-loop-0.3.0-rc.1.tgz) | 0.3.0-rc.1 | `8460a347dc34baf8d7ec841aaf4c907b18adaae7ec58e76fbfda966a19633a28` |
+| [dsh-session-data](https://registry.npmjs.org/@deepseek-ai/dsh-session-data/-/dsh-session-data-0.3.0-rc.1.tgz) | 0.3.0-rc.1 | `b3187980874444d8880e40c679450460ea0172f542b398460a2148d3ff02fa45` |
+| [dsh-im-bundle](https://registry.npmjs.org/@deepseek-ai/dsh-im-bundle/-/dsh-im-bundle-0.3.0-rc.1.tgz) | 0.3.0-rc.1 | `5f6b763a7a28616685e40c166113ff6c4134b9d5198d1f28d30eb053ae0b3b27` |
+| [dsh-ptc-runtime-node](https://registry.npmjs.org/@deepseek-ai/dsh-ptc-runtime-node/-/dsh-ptc-runtime-node-0.3.0-rc.1.tgz) | 0.3.0-rc.1 | `72b97d2685a33c42030db6a6d70d4d96a8855ab8ec863155b5ee7914119afc97` |
+| [dsh-sdk-client](https://registry.npmjs.org/@deepseek-ai/dsh-sdk-client/-/dsh-sdk-client-0.3.0-alpha.1.tgz) | 0.3.0-alpha.1 | `26cfc0b38b9cb5c288401a9391866a6bfba5be75954971ac0c0bfb090482b940` |
+| [dsh-sdk-client](https://registry.npmjs.org/@deepseek-ai/dsh-sdk-client/-/dsh-sdk-client-0.3.0-rc.1.tgz) | 0.3.0-rc.1 | `4b9aa312cd26f0d004083849811f221aadb9a3ee806a1d821dec9f52e6ea3d5a` |
+| [dsh-web-app](https://registry.npmjs.org/@deepseek-ai/dsh-web-app/-/dsh-web-app-0.3.0-alpha.1.tgz) | 0.3.0-alpha.1 | `e7abfb5120cb3db574f52cb79e7a311a1cee35a0b8cccd911ff66a5c4a011a18` |
+| [dsh-web-app](https://registry.npmjs.org/@deepseek-ai/dsh-web-app/-/dsh-web-app-0.3.0-rc.1.tgz) | 0.3.0-rc.1 | `926f06f45c872a2fee8d978daf5acdaa90adc533d82c61099329fd9135787b11` |
+
+npm渠道为alpha=0.3.0-alpha.1、next=0.3.0-rc.1、latest=0.2.2-rc.5。两个Release的REST assets均为空，网页展开列表只有源码ZIP、tar.gz及attestation JSON；未下载桌面／Python二进制或验证证明链。样本不覆盖完整依赖闭包、所有插件及平台运行。
 
 ### 2026-12-07 · alpha.4静态发行样本
 
